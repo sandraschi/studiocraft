@@ -10,7 +10,7 @@
 One `.studiocraft` project, natives preserved both ways. The desktop host is a
 craft workstation: File, Edit, View, Insert, Modify, Commands, Window, Help;
 a Tasks sidebar for the six studio skills; a project stage with painting,
-vector, and composite lanes; and the five Help dialogs. 12 MCP tools + CLI
+vector, and composite lanes; and the 11-item Help suite + root HELP.md. 12 MCP tools + CLI
 verbs over one `dispatch`. PhotoCraft and VectorCraft edit the natives.
 StudioCraft checks the handoff and does not flatten.
 

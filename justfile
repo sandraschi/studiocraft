@@ -30,7 +30,7 @@ run-cli:
 
 # Headless L3 parity checks (no window)
 run-app:
-    $env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"; cargo run -q -p studiocraft-app -- --smoke
+    $env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"; cargo run -q -p studiocraft -- --smoke
 
 # Production build
 build-release:

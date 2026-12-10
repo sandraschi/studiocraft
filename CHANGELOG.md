@@ -1,7 +1,8 @@
 # CHANGELOG - StudioCraft
 
 ## [Unreleased]
-- Workstation shell: 8-menu bar, Tasks sidebar, project stage, and the five Help dialogs. Replaces the 7-tab page strip.
+- Workstation shell: 8-menu bar, Tasks sidebar, project stage, and the 11-item Help suite (palette, shortcuts, getting, usage, tips, pitfalls, planned, skills, docs, licenses, about) + root HELP.md.
+- Theme polish: Dark / Light / System, vector Sun/Moon button, Zoom pill (click = 100%), per-provider LLM defaults + Ping test.
 - Revision bump runs only when both photo->vector and vector->photo handoff checks allow it.
 
 ## [0.2.0] - 2026-11-12

@@ -37,9 +37,12 @@ Tier 1: Core Engine ──> Tier 2: MCP / CLI ──> Tier 3: Desktop UI ──>
 - [x] 1-click roundtrip handoff controls between raster and vector modes.
 
 ### Tier 4 — Craft Menu Bar Standard, Help Suite & Hardened Verification
-- [ ] Universal 8-menu bar (`File`, `Edit`, `View`, `Insert`, `Modify`, `Commands`, `Window`, `Help`) with `switch_on_hover`.
-- [ ] Mandatory 5-dialog Help suite (`Command Palette...`, `Keyboard Shortcuts...`, `Project Files & Docs...`, `Licenses & Notices...`, `About StudioCraft`).
-- [ ] Fleet UI/UX Pattern 2 adherence: viewport-centric navigation, top button row mapped to View toggles, panel visibility managed via `View` / `Window`.
-- [ ] Tofu Guard verification (100% font glyph coverage, zero tofu placeholder boxes).
-- [ ] Headless `--smoke` parity validation.
-- [ ] Standalone release binary packaging and NSIS installer.
+- [x] Universal 8-menu bar (`File`, `Edit`, `View`, `Insert`, `Modify`, `Commands`, `Window`, `Help`) with `switch_on_hover`.
+- [x] 10-item Help suite + `HELP.md` (root, ships in installer): Command Palette, Keyboard Shortcuts, Getting Started, Usage (GUI/CLI/MCP), Tips & Tricks, Common Pitfalls & Safety, Planned Extensions, Bundled Skills, Project Files & Docs (embeds HELP.md + CONTRACT.md), Licenses & Notices, About StudioCraft.
+- [x] Fleet UI/UX Pattern 2 adherence: viewport-centric navigation, top button row mapped to View toggles, panel visibility managed via `View` / `Window`.
+- [x] Tofu Guard verification (glyph_allowlist test: ASCII + `° × · … —` only; Sun/Moon painted with `ui.painter()`, no emoji font needed).
+- [x] Headless `--smoke` parity validation (menus, 11 help items, skills, status, caps, handoff, parity).
+- [x] Theme polish: Dark / Light / System (System records intent, resolves to Dark until OS query lands), Sun/Moon vector button, Zoom pill (click = 100%), Ctrl+Wheel + Ctrl+=/-/0/1.
+- [x] Fleet LLM card: provider picker with per-provider base+model defaults, live Models picker, Ping test with status pill, memory/env-only keys.
+- [ ] Remaining (tracked in HELP.md 6): OS credential vault (`keyring`), System-theme OS query, zoom persistence, real 4MP composite writer, companion-kind promotions, `egui_kittest` goldens.
+- [ ] Standalone release binary packaging and NSIS installer (installer script ships HELP.md already; release cut is next).

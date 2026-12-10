@@ -16,9 +16,15 @@ const MENU_TITLES: [&str; 8] = [
     "File", "Edit", "View", "Insert", "Modify", "Commands", "Window", "Help",
 ];
 
-const HELP_ITEMS: [&str; 5] = [
+const HELP_ITEMS: [&str; 11] = [
     "Command Palette...",
     "Keyboard Shortcuts...",
+    "Getting Started...",
+    "Usage (GUI, CLI & MCP)...",
+    "Tips & Tricks...",
+    "Common Pitfalls & Safety...",
+    "Planned Extensions...",
+    "Bundled Skills...",
     "Project Files & Docs...",
     "Licenses & Notices...",
     "About StudioCraft",
@@ -289,26 +295,69 @@ const CMDS: &[Cmd] = &[
         label: HELP_ITEMS[1],
     },
     Cmd {
-        id: "help.docs",
+        id: "help.getting",
         menu: "Help",
         label: HELP_ITEMS[2],
     },
     Cmd {
-        id: "help.licenses",
+        id: "help.usage",
         menu: "Help",
         label: HELP_ITEMS[3],
     },
     Cmd {
-        id: "help.about",
+        id: "help.tips",
         menu: "Help",
         label: HELP_ITEMS[4],
     },
+    Cmd {
+        id: "help.pitfalls",
+        menu: "Help",
+        label: HELP_ITEMS[5],
+    },
+    Cmd {
+        id: "help.planned",
+        menu: "Help",
+        label: HELP_ITEMS[6],
+    },
+    Cmd {
+        id: "help.skills",
+        menu: "Help",
+        label: HELP_ITEMS[7],
+    },
+    Cmd {
+        id: "help.docs",
+        menu: "Help",
+        label: HELP_ITEMS[8],
+    },
+    Cmd {
+        id: "help.licenses",
+        menu: "Help",
+        label: HELP_ITEMS[9],
+    },
+    Cmd {
+        id: "help.about",
+        menu: "Help",
+        label: HELP_ITEMS[10],
+    },
 ];
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ThemeMode {
+    Dark,
+    Light,
+    System,
+}
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Dialog {
     Palette,
     Shortcuts,
+    Getting,
+    Usage,
+    Tips,
+    Pitfalls,
+    Planned,
+    Skills,
     Docs,
     Licenses,
     About,
@@ -397,6 +446,67 @@ fn handle_zoom(ctx: &egui::Context) {
         let next = (ctx.zoom_factor() * step).clamp(0.6, 2.5);
         ctx.set_zoom_factor(next);
     }
+}
+
+fn provider_defaults(provider: &str) -> (&'static str, &'static str) {
+    match provider {
+        "ollama" => ("http://127.0.0.1:11434/v1", "gemma4:12b"),
+        "lmstudio" => ("http://127.0.0.1:1234/v1", "gpt-4o-mini"),
+        "openai" => ("https://api.openai.com/v1", "gpt-4o-mini"),
+        "anthropic" => ("https://api.anthropic.com", "claude-sonnet-4-20250514"),
+        _ => ("", ""),
+    }
+}
+
+/// Vector-painted Sun / Crescent Moon theme button (ASCII-safe, no emoji font).
+/// Shows the Sun in Dark mode (click to go Light) and the Moon otherwise.
+fn theme_toggle_button(ui: &mut egui::Ui, mode: &mut ThemeMode) -> bool {
+    let dark = *mode != ThemeMode::Light;
+    let size = egui::vec2(28.0, 28.0);
+    let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());
+    if ui.is_rect_visible(rect) {
+        let visuals = ui.style().interact(&resp);
+        ui.painter().rect(
+            rect,
+            egui::CornerRadius::same(6),
+            visuals.bg_fill,
+            visuals.bg_stroke,
+            egui::StrokeKind::Inside,
+        );
+        let center = rect.center();
+        let painter = ui.painter();
+        if dark {
+            let sun = egui::Color32::from_rgb(251, 191, 36);
+            painter.circle_filled(center, 4.5, sun);
+            for i in 0..8 {
+                let angle = (i as f32) * std::f32::consts::TAU / 8.0;
+                let dir = egui::vec2(angle.cos(), angle.sin());
+                painter.line_segment(
+                    [center + dir * 6.5, center + dir * 9.2],
+                    egui::Stroke::new(1.6, sun),
+                );
+            }
+        } else {
+            let moon = egui::Color32::from_rgb(51, 65, 85);
+            painter.circle_filled(center, 6.5, moon);
+            painter.circle_filled(center + egui::vec2(3.0, -2.2), 5.5, visuals.bg_fill);
+        }
+    }
+    let clicked = resp.on_hover_text("Toggle Light / Dark theme").clicked();
+    if clicked {
+        *mode = if dark {
+            ThemeMode::Light
+        } else {
+            ThemeMode::Dark
+        };
+    }
+    clicked
+}
+
+/// Zoom pill: shows the current zoom percent, click resets to 100%.
+fn zoom_pill(ui: &mut egui::Ui) -> bool {
+    let pct = (ui.ctx().zoom_factor() * 100.0).round() as i32;
+    ui.button(format!("Zoom {pct}%")).clicked()
 }
 
 fn poll_keys(ctx: &egui::Context) -> Keys {
@@ -532,7 +642,7 @@ pub struct StudioApp {
     show_logs: bool,
     show_adapters: bool,
     show_chat: bool,
-    theme_dark: bool,
+    theme_mode: ThemeMode,
     status: Value,
     caps: Value,
     skills: Value,
@@ -559,6 +669,7 @@ pub struct StudioApp {
     llm_system: String,
     llm_message: String,
     llm_reply: String,
+    llm_status: String,
     active_task: String,
     task_detail: Value,
     comp_path: String,
@@ -583,7 +694,7 @@ impl StudioApp {
             show_logs: true,
             show_adapters: true,
             show_chat: false,
-            theme_dark: true,
+            theme_mode: ThemeMode::Dark,
             status,
             caps,
             skills,
@@ -610,6 +721,7 @@ impl StudioApp {
             llm_system: "You advise on StudioCraft handoffs. The gate decides; chat never overrides allowed:false.".into(),
             llm_message: "How do I do a safe photo to vector round-trip?".into(),
             llm_reply: String::new(),
+            llm_status: String::new(),
             active_task: String::new(),
             task_detail: Value::Null,
             comp_path: String::new(),
@@ -643,10 +755,20 @@ impl StudioApp {
     }
 
     fn apply_theme(&self, ctx: &egui::Context) {
-        if self.theme_dark {
-            ctx.set_visuals(harsh_visuals());
-        } else {
-            ctx.set_visuals(light_visuals());
+        match self.theme_mode {
+            ThemeMode::Dark => ctx.set_visuals(harsh_visuals()),
+            ThemeMode::Light => ctx.set_visuals(light_visuals()),
+            // No OS query in this build: System records the intent and
+            // resolves to Dark until the OS-theme wiring lands (HELP 6.3).
+            ThemeMode::System => ctx.set_visuals(harsh_visuals()),
+        }
+    }
+
+    fn theme_label(&self) -> &'static str {
+        match self.theme_mode {
+            ThemeMode::Dark => "Dark",
+            ThemeMode::Light => "Light",
+            ThemeMode::System => "System",
         }
     }
 
@@ -936,6 +1058,33 @@ impl StudioApp {
         }
     }
 
+    fn act_ping(&mut self) {
+        let start = std::time::Instant::now();
+        let mut args = json!({
+            "provider": self.llm_provider,
+            "base_url": self.llm_base,
+            "model": self.llm_model,
+            "system": "Reply with exactly: ok",
+            "message": "Ping",
+        });
+        if !self.llm_key.trim().is_empty() {
+            if let Some(obj) = args.as_object_mut() {
+                obj.insert("api_key".into(), json!(self.llm_key));
+            }
+        }
+        match Self::app_dispatch("llm_chat", &args) {
+            Ok(_) => {
+                let ms = start.elapsed().as_millis();
+                self.llm_status = format!("connected ({ms} ms)");
+                self.push_log(format!("ping ok {ms}ms"));
+            }
+            Err(e) => {
+                self.llm_status = format!("failed: {e}");
+                self.push_log(format!("ping error: {e}"));
+            }
+        }
+    }
+
     fn edit_copy(&mut self, ctx: &egui::Context) {
         self.clipboard.clone_from(&self.project_path);
         ctx.copy_text(self.clipboard.clone());
@@ -1000,11 +1149,15 @@ impl StudioApp {
             "view.lanes" | "win.lanes" => self.show_lanes = !self.show_lanes,
             "view.tasks" | "win.tasks" => self.show_tasks = !self.show_tasks,
             "view.dark" => {
-                self.theme_dark = true;
+                self.theme_mode = ThemeMode::Dark;
                 self.apply_theme(ctx);
             }
             "view.light" => {
-                self.theme_dark = false;
+                self.theme_mode = ThemeMode::Light;
+                self.apply_theme(ctx);
+            }
+            "view.system" => {
+                self.theme_mode = ThemeMode::System;
                 self.apply_theme(ctx);
             }
             "insert.attach" => self.act_attach(),
@@ -1020,6 +1173,12 @@ impl StudioApp {
             "win.logs" => self.show_logs = !self.show_logs,
             "help.palette" => self.dialog = Some(Dialog::Palette),
             "help.keys" => self.dialog = Some(Dialog::Shortcuts),
+            "help.getting" => self.dialog = Some(Dialog::Getting),
+            "help.usage" => self.dialog = Some(Dialog::Usage),
+            "help.tips" => self.dialog = Some(Dialog::Tips),
+            "help.pitfalls" => self.dialog = Some(Dialog::Pitfalls),
+            "help.planned" => self.dialog = Some(Dialog::Planned),
+            "help.skills" => self.dialog = Some(Dialog::Skills),
             "help.docs" => self.dialog = Some(Dialog::Docs),
             "help.licenses" => self.dialog = Some(Dialog::Licenses),
             "help.about" => self.dialog = Some(Dialog::About),
@@ -1197,15 +1356,25 @@ impl StudioApp {
         ui.checkbox(&mut self.show_tasks, "Tasks Sidebar");
         ui.separator();
         ui.menu_button("Interface Theme", |ui| {
-            if menu_item(ui, "Dark") {
-                self.theme_dark = true;
-                let ctx = ui.ctx().clone();
-                self.apply_theme(&ctx);
+            for (label, mode) in [
+                ("Dark", ThemeMode::Dark),
+                ("Light", ThemeMode::Light),
+                ("Use System Setting", ThemeMode::System),
+            ] {
+                let current = self.theme_mode == mode;
+                let text = if current {
+                    format!("{label}  [on]")
+                } else {
+                    label.to_string()
+                };
+                if menu_item(ui, &text) {
+                    self.theme_mode = mode;
+                    let ctx = ui.ctx().clone();
+                    self.apply_theme(&ctx);
+                }
             }
-            if menu_item(ui, "Light") {
-                self.theme_dark = false;
-                let ctx = ui.ctx().clone();
-                self.apply_theme(&ctx);
+            if self.theme_mode == ThemeMode::System {
+                ui.label("System resolves to Dark in this build (HELP 6.3).");
             }
         });
     }
@@ -1273,13 +1442,32 @@ impl StudioApp {
         if menu_item(ui, "Keyboard Shortcuts... (F1)") {
             self.dialog = Some(Dialog::Shortcuts);
         }
+        ui.separator();
+        if menu_item(ui, "Getting Started...") {
+            self.dialog = Some(Dialog::Getting);
+        }
+        if menu_item(ui, "Usage (GUI, CLI & MCP)...") {
+            self.dialog = Some(Dialog::Usage);
+        }
+        if menu_item(ui, "Tips & Tricks...") {
+            self.dialog = Some(Dialog::Tips);
+        }
+        if menu_item(ui, "Common Pitfalls & Safety...") {
+            self.dialog = Some(Dialog::Pitfalls);
+        }
+        if menu_item(ui, "Planned Extensions...") {
+            self.dialog = Some(Dialog::Planned);
+        }
+        if menu_item(ui, "Bundled Skills...") {
+            self.dialog = Some(Dialog::Skills);
+        }
         if menu_item(ui, "Project Files & Docs...") {
             self.dialog = Some(Dialog::Docs);
         }
+        ui.separator();
         if menu_item(ui, "Licenses & Notices...") {
             self.dialog = Some(Dialog::Licenses);
         }
-        ui.separator();
         if menu_item(ui, "About StudioCraft") {
             self.dialog = Some(Dialog::About);
         }
@@ -1507,6 +1695,7 @@ impl StudioApp {
 
     fn llm_form(&mut self, ui: &mut egui::Ui) {
         ui.label("Provider");
+        let before = self.llm_provider.clone();
         egui::ComboBox::from_id_salt("provider")
             .selected_text(&self.llm_provider)
             .show_ui(ui, |ui| {
@@ -1514,12 +1703,33 @@ impl StudioApp {
                     ui.selectable_value(&mut self.llm_provider, provider.to_string(), provider);
                 }
             });
+        if self.llm_provider != before && self.llm_provider != "custom" {
+            let (base, model) = provider_defaults(&self.llm_provider);
+            self.llm_base = base.to_string();
+            self.llm_model = model.to_string();
+            self.llm_models.clear();
+            self.llm_status.clear();
+        }
         ui.label("Base URL");
         ui.text_edit_singleline(&mut self.llm_base);
         ui.label("Model");
         ui.text_edit_singleline(&mut self.llm_model);
-        if ui.button("Load models").clicked() {
-            self.act_models();
+        ui.horizontal(|ui| {
+            if ui.button("Load models").clicked() {
+                self.act_models();
+            }
+            if ui.button("Test connection (Ping)").clicked() {
+                self.act_ping();
+            }
+        });
+        if !self.llm_status.is_empty() {
+            let ok = self.llm_status.starts_with("connected");
+            let pill = if ok {
+                format!("[ok] {}", self.llm_status)
+            } else {
+                format!("[down] {}", self.llm_status)
+            };
+            ui.label(pill);
         }
         if !self.llm_models.is_empty() {
             let mut pick = self.llm_model.clone();
@@ -1570,6 +1780,48 @@ impl StudioApp {
                     .collapsible(false)
                     .default_width(460.0)
                     .show(ctx, |ui| self.shortcuts(ui));
+            }
+            Dialog::Getting => {
+                egui::Window::new("Getting Started")
+                    .open(&mut open)
+                    .collapsible(false)
+                    .default_width(560.0)
+                    .show(ctx, |ui| self.help_getting(ui));
+            }
+            Dialog::Usage => {
+                egui::Window::new("Usage (GUI, CLI & MCP)")
+                    .open(&mut open)
+                    .collapsible(false)
+                    .default_width(600.0)
+                    .show(ctx, |ui| self.help_usage(ui));
+            }
+            Dialog::Tips => {
+                egui::Window::new("Tips & Tricks")
+                    .open(&mut open)
+                    .collapsible(false)
+                    .default_width(560.0)
+                    .show(ctx, |ui| self.help_tips(ui));
+            }
+            Dialog::Pitfalls => {
+                egui::Window::new("Common Pitfalls & Safety")
+                    .open(&mut open)
+                    .collapsible(false)
+                    .default_width(560.0)
+                    .show(ctx, |ui| self.help_pitfalls(ui));
+            }
+            Dialog::Planned => {
+                egui::Window::new("Planned Extensions")
+                    .open(&mut open)
+                    .collapsible(false)
+                    .default_width(560.0)
+                    .show(ctx, |ui| self.help_planned(ui));
+            }
+            Dialog::Skills => {
+                egui::Window::new("Bundled Skills")
+                    .open(&mut open)
+                    .collapsible(false)
+                    .default_width(560.0)
+                    .show(ctx, |ui| self.help_skills(ui));
             }
             Dialog::Docs => {
                 egui::Window::new("Project Files & Docs")
@@ -1658,6 +1910,69 @@ impl StudioApp {
         }
     }
 
+    fn help_getting(&self, ui: &mut egui::Ui) {
+        ui.label("1. status: check the engine probes (down = not installed, never faked).");
+        ui.label("2. Create D:/tmp/demo.studiocraft, then Open it.");
+        ui.label("3. Edit natives in PhotoCraft (painting/) or VectorCraft (vectors/).");
+        ui.label("4. Handoff dock: photo -> vector must read allowed: true.");
+        ui.label("5. Export shows the composite.png preview path. Bump revision only when both directions are green.");
+        ui.separator();
+        ui.label("Full text: HELP.md section 1 (ships with the installer).");
+    }
+
+    fn help_usage(&self, ui: &mut egui::Ui) {
+        ui.label("GUI: File (new/open/recent/save/export/close), View (zoom, lanes, theme), Insert (companions), Modify (reconcile/bump), Commands (handoffs, validate, list, refresh), Window (panels), Help (this suite).");
+        ui.separator();
+        ui.label("CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Pass --json for scripts.");
+        ui.separator();
+        ui.label("MCP: studiocraft-cli mcp, then initialize -> tools/list (12 tools) -> tools/call (studio.handoff_check). stdout is pure JSON-RPC; stderr holds diagnostics.");
+        ui.separator();
+        ui.label("Full text: HELP.md section 3.");
+    }
+
+    fn help_tips(&self, ui: &mut egui::Ui) {
+        ui.label("Open first every session. Keep outputs outside painting/ and vectors/.");
+        ui.label("Read allowed:false as a fix list: unsaved, unsupported, companion-target.");
+        ui.label("Rescue: open, clear flags, re-check both directions, then bump.");
+        ui.label("Chat recipe: caps + last gate JSON into System, question into Message. The gate decides.");
+        ui.label("Ctrl+K finds every command. Ctrl+Wheel zooms. Local 27B models need patience (chat 150s).");
+        ui.separator();
+        ui.label("Full text: HELP.md section 4.");
+    }
+
+    fn help_pitfalls(&self, ui: &mut egui::Ui) {
+        ui.label("Unsaved / from==to / unsupported / companion-target all block by design.");
+        ui.label("Export never flattens: composite.png is a preview, natives are the document.");
+        ui.label("v1 has no global undo; Cut/Copy/Paste move the project path text only.");
+        ui.label("Keys stay in memory/env, never in the manifest or ui.json. Anthropic has no list endpoint: type the model id.");
+        ui.separator();
+        ui.label("Full text: HELP.md section 5.");
+    }
+
+    fn help_planned(&self, ui: &mut egui::Ui) {
+        ui.label("1. Photo<->Vector fidelity passes against live engines.");
+        ui.label("2. OS credential vault for LLM keys (memory/env only today).");
+        ui.label("3. System-theme OS query (resolves to Dark in this build).");
+        ui.label("4. Zoom persistence (session-only today).");
+        ui.label("5. Real 4MP composite writer (manifest-level today).");
+        ui.label("6. Companion kinds promoted one per release with gate tests.");
+        ui.label("7. egui_kittest golden snapshots (shell checks exist today).");
+        ui.separator();
+        ui.label("Full text: HELP.md section 6. Not listed here = not planned.");
+    }
+
+    fn help_skills(&mut self, ui: &mut egui::Ui) {
+        ui.label("Six recipes, identical over CLI, MCP, and this sidebar:");
+        let rows = task_rows(&self.skills);
+        for (id, title) in rows {
+            if ui.selectable_label(self.active_task == id, title).clicked() {
+                self.select_task(&id);
+            }
+        }
+        ui.separator();
+        ui.label("Full text: HELP.md section 7, docs/SKILLS.md.");
+    }
+
     fn docs(&self, ui: &mut egui::Ui) {
         ui.label("StudioCraft keeps one project folder and the handoff gate.");
         ui.label("PhotoCraft writes painting/. VectorCraft writes vectors/.");
@@ -1672,6 +1987,13 @@ impl StudioApp {
         ] {
             ui.label(line);
         }
+        ui.separator();
+        ui.label("HELP.md (root, ships with the installer)");
+        egui::ScrollArea::vertical()
+            .max_height(220.0)
+            .show(ui, |ui| {
+                ui.code(include_str!("../../../HELP.md"));
+            });
         ui.separator();
         ui.label("Contract");
         egui::ScrollArea::vertical()
@@ -1733,6 +2055,16 @@ impl eframe::App for StudioApp {
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.label("Safe Rust");
                     ui.label(json_str(&self.status, "version"));
+                    if zoom_pill(ui) {
+                        ui.ctx().set_zoom_factor(1.0);
+                    }
+                    let mut mode = self.theme_mode;
+                    if theme_toggle_button(ui, &mut mode) {
+                        self.theme_mode = mode;
+                        let ctx = ui.ctx().clone();
+                        self.apply_theme(&ctx);
+                    }
+                    ui.label(self.theme_label());
                 });
             });
         });
@@ -1777,7 +2109,7 @@ pub fn run_smoke_checks() -> Result<Vec<String>, String> {
     let mut lines: Vec<String> = Vec::new();
     shell_check()?;
     lines.push("menus: File Edit View Insert Modify Commands Window Help".into());
-    lines.push("help: 5 dialogs".into());
+    lines.push("help: 11 items (palette, shortcuts, getting, usage, tips, pitfalls, planned, skills, docs, licenses, about)".into());
     lines.push("tasks: sidebar matches skills".into());
 
     let status = dispatch("status", &json!({})).map_err(|e| e.to_string())?;
