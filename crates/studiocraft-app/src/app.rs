@@ -1568,26 +1568,27 @@ impl StudioApp {
     }
 
     fn stage(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Project stage");
-        ui.label("One folder. PhotoCraft writes painting/. VectorCraft writes vectors/. This window checks the handoff and links companions. It does not paint or flatten.");
+        let loc = self.loc();
+        ui.heading(tl!(loc, "Project stage"));
+        ui.label(tl!(loc, "One folder. PhotoCraft writes painting/. VectorCraft writes vectors/. This window checks the handoff and links companions. It does not paint or flatten."));
         ui.separator();
-        ui.label("New project path");
+        ui.label(tl!(loc, "New project path"));
         ui.text_edit_singleline(&mut self.new_path);
-        ui.label("Project name");
+        ui.label(tl!(loc, "Project name"));
         ui.text_edit_singleline(&mut self.new_name);
-        if ui.button("Create project").clicked() {
+        if ui.button(tl!(loc, "Create project")).clicked() {
             self.act_new();
         }
-        ui.label("Open path");
+        ui.label(tl!(loc, "Open path"));
         ui.text_edit_singleline(&mut self.project_path);
         ui.horizontal(|ui| {
-            if ui.button("Open").clicked() {
+            if ui.button(tl!(loc, "Open")).clicked() {
                 self.act_open();
             }
-            if ui.button("Reload").clicked() {
+            if ui.button(tl!(loc, "Reload")).clicked() {
                 self.act_open();
             }
-            if ui.button("Close").clicked() {
+            if ui.button(tl!(loc, "Close")).clicked() {
                 self.act_close();
             }
         });
@@ -1610,31 +1611,34 @@ impl StudioApp {
             let light = engine_status(&self.status, "light");
             ui.columns(3, |cols| {
                 cols[0].group(|ui| {
-                    ui.label(egui::RichText::new("Painting").strong());
+                    ui.label(egui::RichText::new(tl!(loc, "Painting")).strong());
                     ui.label(format!("PhotoCraft engine: {photo}"));
-                    ui.label("Native raster layers live in painting/.");
+                    ui.label(tl!(loc, "Native raster layers live in painting/."));
                 });
                 cols[1].group(|ui| {
-                    ui.label(egui::RichText::new("Vectors").strong());
+                    ui.label(egui::RichText::new(tl!(loc, "Vectors")).strong());
                     ui.label(format!("VectorCraft engine: {vector}"));
-                    ui.label("Id-stable objects live in vectors/.");
+                    ui.label(tl!(loc, "Id-stable objects live in vectors/."));
                 });
                 cols[2].group(|ui| {
-                    ui.label(egui::RichText::new("Composite").strong());
+                    ui.label(egui::RichText::new(tl!(loc, "Composite")).strong());
                     ui.label(format!("LightCraft engine: {light}"));
-                    ui.label("composite.png is a preview for companions, not the document.");
+                    ui.label(tl!(
+                        loc,
+                        "composite.png is a preview for companions, not the document."
+                    ));
                 });
             });
         }
         if !self.hf_result.is_null() {
             ui.separator();
-            ui.label("Last handoff");
+            ui.label(tl!(loc, "Last handoff"));
             self.show_gate(ui, &self.hf_result.clone());
         }
         ui.separator();
-        ui.label("Scan root");
+        ui.label(tl!(loc, "Scan root"));
         ui.text_edit_singleline(&mut self.scan_root);
-        if ui.button("List projects").clicked() {
+        if ui.button(tl!(loc, "List projects")).clicked() {
             self.act_list();
         }
         if let Some(projects) = self
@@ -1659,6 +1663,7 @@ impl StudioApp {
     }
 
     fn show_gate(&self, ui: &mut egui::Ui, v: &Value) {
+        let loc = self.loc();
         if let Some(flag) = v.get("allowed").and_then(Value::as_bool) {
             ui.label(format!("allowed: {flag}"));
         }
@@ -1675,32 +1680,33 @@ impl StudioApp {
                 ui.label(format!("{label}: allowed={flag}"));
             }
         }
-        ui.collapsing("Gate JSON", |ui| {
+        ui.collapsing(tl!(loc, "Gate JSON"), |ui| {
             let text = serde_json::to_string_pretty(v).unwrap_or_else(|_| v.to_string());
             ui.code(text);
         });
     }
 
     fn inspector(&mut self, ui: &mut egui::Ui) {
+        let loc = self.loc();
         egui::ScrollArea::vertical().show(ui, |ui| {
             if self.show_handoff {
-                ui.heading("Handoff");
-                ui.label("Block instead of flattening.");
-                ui.label("From");
+                ui.heading(tl!(loc, "Handoff"));
+                ui.label(tl!(loc, "Block instead of flattening."));
+                ui.label(tl!(loc, "From"));
                 ui.text_edit_singleline(&mut self.hf_from);
-                ui.label("To");
+                ui.label(tl!(loc, "To"));
                 ui.text_edit_singleline(&mut self.hf_to);
-                ui.checkbox(&mut self.hf_unsaved, "unsaved");
-                ui.checkbox(&mut self.hf_unsupported, "unsupported");
-                if ui.button("Check handoff").clicked() {
+                ui.checkbox(&mut self.hf_unsaved, tl!(loc, "unsaved"));
+                ui.checkbox(&mut self.hf_unsupported, tl!(loc, "unsupported"));
+                if ui.button(tl!(loc, "Check handoff")).clicked() {
                     let from = self.hf_from.clone();
                     let to = self.hf_to.clone();
                     self.act_handoff(&from, &to);
                 }
                 ui.separator();
-                ui.label("Companion file");
+                ui.label(tl!(loc, "Companion file"));
                 ui.text_edit_singleline(&mut self.comp_path);
-                ui.label("Kind");
+                ui.label(tl!(loc, "Kind"));
                 egui::ComboBox::from_id_salt("kind")
                     .selected_text(&self.comp_kind)
                     .show_ui(ui, |ui| {
@@ -1708,14 +1714,14 @@ impl StudioApp {
                             ui.selectable_value(&mut self.comp_kind, (*kind).to_string(), *kind);
                         }
                     });
-                if ui.button("Attach companion").clicked() {
+                if ui.button(tl!(loc, "Attach companion")).clicked() {
                     self.act_attach();
                 }
                 ui.separator();
             }
             if self.show_adapters {
-                ui.heading("Adapters");
-                ui.label("Missing engine stays down. Nothing is faked.");
+                ui.heading(tl!(loc, "Adapters"));
+                ui.label(tl!(loc, "Missing engine stays down. Nothing is faked."));
                 for key in ["photo", "vector", "light"] {
                     ui.label(format!("{key}: {}", engine_status(&self.status, key)));
                 }
@@ -1732,21 +1738,21 @@ impl StudioApp {
                         ui.label(format!("{label}: preview-linked"));
                     }
                 }
-                if ui.button("Refresh engines").clicked() {
+                if ui.button(tl!(loc, "Refresh engines")).clicked() {
                     self.act_refresh();
                 }
                 ui.separator();
             }
             if self.show_chat {
-                ui.heading("Chat");
-                ui.label("Local-first. Keys stay in memory.");
+                ui.heading(tl!(loc, "Chat"));
+                ui.label(tl!(loc, "Local-first. Keys stay in memory."));
                 self.llm_form(ui);
-                if ui.button("Send").clicked() {
+                if ui.button(tl!(loc, "Send")).clicked() {
                     self.act_chat();
                 }
                 if !self.llm_reply.is_empty() {
                     ui.separator();
-                    ui.label("Reply");
+                    ui.label(tl!(loc, "Reply"));
                     ui.code(&self.llm_reply);
                 }
             }
@@ -1754,7 +1760,8 @@ impl StudioApp {
     }
 
     fn llm_form(&mut self, ui: &mut egui::Ui) {
-        ui.label("Provider");
+        let loc = self.loc();
+        ui.label(tl!(loc, "Provider"));
         let before = self.llm_provider.clone();
         egui::ComboBox::from_id_salt("provider")
             .selected_text(&self.llm_provider)
@@ -1770,15 +1777,15 @@ impl StudioApp {
             self.llm_models.clear();
             self.llm_status.clear();
         }
-        ui.label("Base URL");
+        ui.label(tl!(loc, "Base URL"));
         ui.text_edit_singleline(&mut self.llm_base);
-        ui.label("Model");
+        ui.label(tl!(loc, "Model"));
         ui.text_edit_singleline(&mut self.llm_model);
         ui.horizontal(|ui| {
-            if ui.button("Load models").clicked() {
+            if ui.button(tl!(loc, "Load models")).clicked() {
                 self.act_models();
             }
-            if ui.button("Test connection (Ping)").clicked() {
+            if ui.button(tl!(loc, "Test connection (Ping)")).clicked() {
                 self.act_ping();
             }
         });
@@ -1802,16 +1809,17 @@ impl StudioApp {
                 });
             self.llm_model = pick;
         }
-        ui.label("API key (memory only)");
+        ui.label(tl!(loc, "API key (memory only)"));
         ui.text_edit_singleline(&mut self.llm_key);
-        ui.label("System");
+        ui.label(tl!(loc, "System"));
         ui.text_edit_multiline(&mut self.llm_system);
-        ui.label("Message");
+        ui.label(tl!(loc, "Message"));
         ui.text_edit_multiline(&mut self.llm_message);
     }
 
     fn logs_body(&mut self, ui: &mut egui::Ui) {
-        if ui.button("Clear").clicked() {
+        let loc = self.loc();
+        if ui.button(tl!(loc, "Clear")).clicked() {
             self.log.clear();
         }
         egui::ScrollArea::vertical().show(ui, |ui| {
@@ -1925,7 +1933,8 @@ impl StudioApp {
     }
 
     fn palette(&mut self, ui: &mut egui::Ui) {
-        ui.label("Search");
+        let loc = self.loc();
+        ui.label(tl!(loc, "Search"));
         ui.text_edit_singleline(&mut self.palette_query);
         ui.separator();
         let query = self.palette_query.to_lowercase();
@@ -1938,7 +1947,9 @@ impl StudioApp {
                     if !query.is_empty() && !hay.contains(&query) {
                         continue;
                     }
-                    if ui.button(format!("{}: {}", cmd.menu, cmd.label)).clicked() {
+                    let menu = i18n::t(loc, cmd.menu);
+                    let label = i18n::t(loc, cmd.label);
+                    if ui.button(format!("{menu}: {label}")).clicked() {
                         let id = cmd.id;
                         let keep = id.starts_with("help.") || id == "edit.prefs";
                         self.run_cmd(&ctx, id);
@@ -1951,7 +1962,8 @@ impl StudioApp {
     }
 
     fn shortcuts(&self, ui: &mut egui::Ui) {
-        for line in [
+        let loc = self.loc();
+        for key in [
             "Ctrl+N  New project",
             "Ctrl+O  Open project",
             "Ctrl+S  Reload manifest (natives save in PhotoCraft and VectorCraft)",
@@ -1968,63 +1980,123 @@ impl StudioApp {
             "Ctrl+K or Ctrl+Shift+P  Command palette",
             "F1  This list",
         ] {
-            ui.label(line);
+            ui.label(i18n::t(loc, key));
         }
     }
 
     fn help_getting(&self, ui: &mut egui::Ui) {
-        ui.label("1. status: check the engine probes (down = not installed, never faked).");
-        ui.label("2. Create D:/tmp/demo.studiocraft, then Open it.");
-        ui.label("3. Edit natives in PhotoCraft (painting/) or VectorCraft (vectors/).");
-        ui.label("4. Handoff dock: photo -> vector must read allowed: true.");
-        ui.label("5. Export shows the composite.png preview path. Bump revision only when both directions are green.");
+        let loc = self.loc();
+        ui.label(tl!(
+            loc,
+            "1. status: check the engine probes (down = not installed, never faked)."
+        ));
+        ui.label(tl!(loc, "2. Create D:/tmp/demo.studiocraft, then Open it."));
+        ui.label(tl!(
+            loc,
+            "3. Edit natives in PhotoCraft (painting/) or VectorCraft (vectors/)."
+        ));
+        ui.label(tl!(
+            loc,
+            "4. Handoff dock: photo -> vector must read allowed: true."
+        ));
+        ui.label(tl!(loc, "5. Export shows the composite.png preview path. Bump revision only when both directions are green."));
         ui.separator();
-        ui.label("Full text: HELP.md section 1 (ships with the installer).");
+        ui.label(tl!(
+            loc,
+            "Full text: HELP.md section 1 (ships with the installer)."
+        ));
     }
 
     fn help_usage(&self, ui: &mut egui::Ui) {
-        ui.label("GUI: File (new/open/recent/save/export/close), View (zoom, lanes, theme), Insert (companions), Modify (reconcile/bump), Commands (handoffs, validate, list, refresh), Window (panels), Help (this suite).");
+        let loc = self.loc();
+        ui.label(tl!(loc, "GUI: File (new/open/recent/save/export/close), View (zoom, lanes, theme), Insert (companions), Modify (reconcile/bump), Commands (handoffs, validate, list, refresh), Window (panels), Help (this suite)."));
         ui.separator();
-        ui.label("CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Pass --json for scripts.");
+        ui.label(tl!(loc, "CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Pass --json for scripts."));
         ui.separator();
-        ui.label("MCP: studiocraft-cli mcp, then initialize -> tools/list (12 tools) -> tools/call (studio.handoff_check). stdout is pure JSON-RPC; stderr holds diagnostics.");
+        ui.label(tl!(loc, "MCP: studiocraft-cli mcp, then initialize -> tools/list (12 tools) -> tools/call (studio.handoff_check). stdout is pure JSON-RPC; stderr holds diagnostics."));
         ui.separator();
-        ui.label("Full text: HELP.md section 3.");
+        ui.label(tl!(loc, "Full text: HELP.md section 3."));
     }
 
     fn help_tips(&self, ui: &mut egui::Ui) {
-        ui.label("Open first every session. Keep outputs outside painting/ and vectors/.");
-        ui.label("Read allowed:false as a fix list: unsaved, unsupported, companion-target.");
-        ui.label("Rescue: open, clear flags, re-check both directions, then bump.");
-        ui.label("Chat recipe: caps + last gate JSON into System, question into Message. The gate decides.");
-        ui.label("Ctrl+K finds every command. Ctrl+Wheel zooms. Local 27B models need patience (chat 150s).");
+        let loc = self.loc();
+        ui.label(tl!(
+            loc,
+            "Open first every session. Keep outputs outside painting/ and vectors/."
+        ));
+        ui.label(tl!(
+            loc,
+            "Read allowed:false as a fix list: unsaved, unsupported, companion-target."
+        ));
+        ui.label(tl!(
+            loc,
+            "Rescue: open, clear flags, re-check both directions, then bump."
+        ));
+        ui.label(tl!(loc, "Chat recipe: caps + last gate JSON into System, question into Message. The gate decides."));
+        ui.label(tl!(loc, "Ctrl+K finds every command. Ctrl+Wheel zooms. Local 27B models need patience (chat 150s)."));
         ui.separator();
-        ui.label("Full text: HELP.md section 4.");
+        ui.label(tl!(loc, "Full text: HELP.md section 4."));
     }
 
     fn help_pitfalls(&self, ui: &mut egui::Ui) {
-        ui.label("Unsaved / from==to / unsupported / companion-target all block by design.");
-        ui.label("Export never flattens: composite.png is a preview, natives are the document.");
-        ui.label("v1 has no global undo; Cut/Copy/Paste move the project path text only.");
-        ui.label("Keys stay in memory/env, never in the manifest or ui.json. Anthropic has no list endpoint: type the model id.");
+        let loc = self.loc();
+        ui.label(tl!(
+            loc,
+            "Unsaved / from==to / unsupported / companion-target all block by design."
+        ));
+        ui.label(tl!(
+            loc,
+            "Export never flattens: composite.png is a preview, natives are the document."
+        ));
+        ui.label(tl!(
+            loc,
+            "v1 has no global undo; Cut/Copy/Paste move the project path text only."
+        ));
+        ui.label(tl!(loc, "Keys stay in memory/env, never in the manifest or ui.json. Anthropic has no list endpoint: type the model id."));
         ui.separator();
-        ui.label("Full text: HELP.md section 5.");
+        ui.label(tl!(loc, "Full text: HELP.md section 5."));
     }
 
     fn help_planned(&self, ui: &mut egui::Ui) {
-        ui.label("1. Photo<->Vector fidelity passes against live engines.");
-        ui.label("2. OS credential vault for LLM keys (memory/env only today).");
-        ui.label("3. System-theme OS query (resolves to Dark in this build).");
-        ui.label("4. Zoom persistence (session-only today).");
-        ui.label("5. Real 4MP composite writer (manifest-level today).");
-        ui.label("6. Companion kinds promoted one per release with gate tests.");
-        ui.label("7. egui_kittest golden snapshots (shell checks exist today).");
+        let loc = self.loc();
+        ui.label(tl!(
+            loc,
+            "1. Photo<->Vector fidelity passes against live engines."
+        ));
+        ui.label(tl!(
+            loc,
+            "2. OS credential vault for LLM keys (memory/env only today)."
+        ));
+        ui.label(tl!(
+            loc,
+            "3. System-theme OS query (resolves to Dark in this build)."
+        ));
+        ui.label(tl!(loc, "4. Zoom persistence (session-only today)."));
+        ui.label(tl!(
+            loc,
+            "5. Real 4MP composite writer (manifest-level today)."
+        ));
+        ui.label(tl!(
+            loc,
+            "6. Companion kinds promoted one per release with gate tests."
+        ));
+        ui.label(tl!(
+            loc,
+            "7. egui_kittest golden snapshots (shell checks exist today)."
+        ));
         ui.separator();
-        ui.label("Full text: HELP.md section 6. Not listed here = not planned.");
+        ui.label(tl!(
+            loc,
+            "Full text: HELP.md section 6. Not listed here = not planned."
+        ));
     }
 
     fn help_skills(&mut self, ui: &mut egui::Ui) {
-        ui.label("Six recipes, identical over CLI, MCP, and this sidebar:");
+        let loc = self.loc();
+        ui.label(tl!(
+            loc,
+            "Six recipes, identical over CLI, MCP, and this sidebar:"
+        ));
         let rows = task_rows(&self.skills);
         for (id, title) in rows {
             if ui.selectable_label(self.active_task == id, title).clicked() {
@@ -2032,32 +2104,42 @@ impl StudioApp {
             }
         }
         ui.separator();
-        ui.label("Full text: HELP.md section 7, docs/SKILLS.md.");
+        ui.label(tl!(loc, "Full text: HELP.md section 7, docs/SKILLS.md."));
     }
 
     fn docs(&self, ui: &mut egui::Ui) {
-        ui.label("StudioCraft keeps one project folder and the handoff gate.");
-        ui.label("PhotoCraft writes painting/. VectorCraft writes vectors/.");
+        let loc = self.loc();
+        ui.label(tl!(
+            loc,
+            "StudioCraft keeps one project folder and the handoff gate."
+        ));
+        ui.label(tl!(
+            loc,
+            "PhotoCraft writes painting/. VectorCraft writes vectors/."
+        ));
         ui.separator();
         for line in [
-            "docs/PRD.md  what the host is for",
-            "docs/CONTRACT.md  folder layout and block rules",
-            "docs/SKILLS.md  the six tasks",
-            "docs/WORKFLOWS.md  round-trip, blocked, companion, chat",
-            "docs/TOOLS.md  CLI and MCP names",
-            "docs/UI_PARITY.md  menu, sidebar, and dispatch",
+            tl!(loc, "docs/PRD.md  what the host is for"),
+            tl!(loc, "docs/CONTRACT.md  folder layout and block rules"),
+            tl!(loc, "docs/SKILLS.md  the six tasks"),
+            tl!(
+                loc,
+                "docs/WORKFLOWS.md  round-trip, blocked, companion, chat"
+            ),
+            tl!(loc, "docs/TOOLS.md  CLI and MCP names"),
+            tl!(loc, "docs/UI_PARITY.md  menu, sidebar, and dispatch"),
         ] {
-            ui.label(line);
+            ui.label(i18n::t(loc, &line));
         }
         ui.separator();
-        ui.label("HELP.md (root, ships with the installer)");
+        ui.label(tl!(loc, "HELP.md (root, ships with the installer)"));
         egui::ScrollArea::vertical()
             .max_height(220.0)
             .show(ui, |ui| {
                 ui.code(include_str!("../../../HELP.md"));
             });
         ui.separator();
-        ui.label("Contract");
+        ui.label(tl!(loc, "Contract"));
         egui::ScrollArea::vertical()
             .max_height(220.0)
             .show(ui, |ui| {
@@ -2066,26 +2148,47 @@ impl StudioApp {
     }
 
     fn licenses(&self, ui: &mut egui::Ui) {
-        ui.label("StudioCraft is MIT OR Apache-2.0.");
-        ui.label("The window is eframe and egui. Manifests are serde_json.");
-        ui.label("Those crate notices ship with their crates.io copies.");
+        let loc = self.loc();
+        ui.label(tl!(loc, "StudioCraft is MIT OR Apache-2.0."));
+        ui.label(tl!(
+            loc,
+            "The window is eframe and egui. Manifests are serde_json."
+        ));
+        ui.label(tl!(
+            loc,
+            "Those crate notices ship with their crates.io copies."
+        ));
         ui.separator();
-        ui.label("The host calls dispatch in-process and opens no port.");
-        ui.label(
-            "Companion attach writes a pointer JSON file. It does not copy the companion bytes.",
-        );
+        ui.label(tl!(
+            loc,
+            "The host calls dispatch in-process and opens no port."
+        ));
+        ui.label(tl!(
+            loc,
+            "Companion attach writes a pointer JSON file. It does not copy the companion bytes."
+        ));
     }
 
     fn about(&self, ui: &mut egui::Ui) {
+        let loc = self.loc();
         let version = json_str(&self.status, "version");
         let contract = json_str(&self.status, "contract");
-        ui.heading("StudioCraft");
+        ui.heading(tl!(loc, "StudioCraft"));
         ui.label(format!("version {version}"));
         ui.label(format!("contract {contract}"));
         ui.separator();
-        ui.label("Shared project host for PhotoCraft and VectorCraft.");
-        ui.label("This window checks handoffs, links companions, and lists tasks.");
-        ui.label("It does not paint, draw, or flatten a project into one file.");
+        ui.label(tl!(
+            loc,
+            "Shared project host for PhotoCraft and VectorCraft."
+        ));
+        ui.label(tl!(
+            loc,
+            "This window checks handoffs, links companions, and lists tasks."
+        ));
+        ui.label(tl!(
+            loc,
+            "It does not paint, draw, or flatten a project into one file."
+        ));
     }
 }
 

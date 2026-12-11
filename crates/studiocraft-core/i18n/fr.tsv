@@ -75,3 +75,97 @@
 	Zoom In (Ctrl+=)	Zoom avant (Ctrl+=)
 	Zoom Out (Ctrl+-)	Zoom arriere (Ctrl+-)
 @plural	{n} log line|{n} log lines	{n} ligne de journal|{n} lignes de journal
+	1. Photo<->Vector fidelity passes against live engines.	1. Passes de fidelite Photo<->Vector sur des moteurs reels.
+	1. status: check the engine probes (down = not installed, never faked).	1. status : verifier les sondes moteur (down = non installe, jamais simule).
+	2. Create D:/tmp/demo.studiocraft, then Open it.	2. Creer D:/tmp/demo.studiocraft, puis l'ouvrir.
+	2. OS credential vault for LLM keys (memory/env only today).	2. Coffre d'identifiants OS pour les cles LLM (memoire/env seulement aujourd'hui).
+	3. Edit natives in PhotoCraft (painting/) or VectorCraft (vectors/).	3. Editer les natifs dans PhotoCraft (painting/) ou VectorCraft (vectors/).
+	3. System-theme OS query (resolves to Dark in this build).	3. Requete du theme systeme (se resout en Sombre dans cette version).
+	4. Handoff dock: photo -> vector must read allowed: true.	4. Dock de transfert : photo -> vector doit afficher allowed: true.
+	4. Zoom persistence (session-only today).	4. Persistance du zoom (session seulement aujourd'hui).
+	5. Export shows the composite.png preview path. Bump revision only when both directions are green.	5. L'export montre le chemin d'apercu composite.png. Incrementer la revision seulement si les deux sens sont verts.
+	5. Real 4MP composite writer (manifest-level today).	5. Veritable ecrivain composite 4MP (niveau manifeste aujourd'hui).
+	6. Companion kinds promoted one per release with gate tests.	6. Types de compagnons promus un par version avec tests de controle.
+	7. egui_kittest golden snapshots (shell checks exist today).	7. Instantanes de reference egui_kittest (les verifications de shell existent).
+	API key (memory only)	Cle API (memoire seulement)
+	Attach companion	Joindre le compagnon
+	Base URL	URL de base
+	Block instead of flattening.	Bloquer au lieu d'aplatir.
+	CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Pass --json for scripts.	CLI : status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Utiliser --json pour les scripts.
+	Chat recipe: caps + last gate JSON into System, question into Message. The gate decides.	Recette chat : caps + dernier JSON de controle dans Systeme, question dans Message. Le controle decide.
+	Check handoff	Verifier le transfert
+	Clear	Effacer
+	Close	Fermer
+	Companion attach writes a pointer JSON file. It does not copy the companion bytes.	Joindre un compagnon ecrit un fichier JSON pointeur. Les octets du compagnon ne sont pas copies.
+	Companion file	Fichier compagnon
+	Composite	Composite
+	Contract	Contrat
+	Create project	Creer le projet
+	Ctrl+K finds every command. Ctrl+Wheel zooms. Local 27B models need patience (chat 150s).	Ctrl+K trouve chaque commande. Ctrl+Molette zoome. Les modeles locaux 27B demandent de la patience (chat 150s).
+	Export never flattens: composite.png is a preview, natives are the document.	L'export n'aplatit jamais : composite.png est un apercu, les natifs sont le document.
+	From	De
+	Full text: HELP.md section 1 (ships with the installer).	Texte complet : HELP.md section 1 (livre avec l'installeur).
+	Full text: HELP.md section 3.	Texte complet : HELP.md section 3.
+	Full text: HELP.md section 4.	Texte complet : HELP.md section 4.
+	Full text: HELP.md section 5.	Texte complet : HELP.md section 5.
+	Full text: HELP.md section 6. Not listed here = not planned.	Texte complet : HELP.md section 6. Non liste ici = non prevu.
+	Full text: HELP.md section 7, docs/SKILLS.md.	Texte complet : HELP.md section 7, docs/SKILLS.md.
+	GUI: File (new/open/recent/save/export/close), View (zoom, lanes, theme), Insert (companions), Modify (reconcile/bump), Commands (handoffs, validate, list, refresh), Window (panels), Help (this suite).	GUI : Fichier (nouveau/ouvrir/recent/enregistrer/exporter/fermer), Affichage (zoom, pistes, theme), Inserer (compagnons), Modifier (reconcilier/incrementer), Commandes (transferts, valider, lister, rafraichir), Fenetre (panneaux), Aide (cette suite).
+	Gate JSON	JSON du controle
+	HELP.md (root, ships with the installer)	HELP.md (racine, livre avec l'installeur)
+	Handoff	Transfert
+	Id-stable objects live in vectors/.	Les objets a id stable sont dans vectors/.
+	It does not paint, draw, or flatten a project into one file.	Elle ne peint pas, ne dessine pas et n'aplatit pas un projet en un fichier.
+	Keys stay in memory/env, never in the manifest or ui.json. Anthropic has no list endpoint: type the model id.	Les cles restent en memoire/env, jamais dans le manifeste ou ui.json. Anthropic n'a pas d'endpoint de liste : saisir l'id du modele.
+	Kind	Type
+	Last handoff	Dernier transfert
+	List projects	Lister les projets
+	Load models	Charger les modeles
+	Local-first. Keys stay in memory.	Local d'abord. Les cles restent en memoire.
+	MCP: studiocraft-cli mcp, then initialize -> tools/list (12 tools) -> tools/call (studio.handoff_check). stdout is pure JSON-RPC; stderr holds diagnostics.	MCP : studiocraft-cli mcp, puis initialize -> tools/list (12 outils) -> tools/call (studio.handoff_check). stdout est du JSON-RPC pur ; stderr porte les diagnostics.
+	Message	Message
+	Missing engine stays down. Nothing is faked.	Un moteur absent reste indisponible. Rien n'est simule.
+	Model	Modele
+	Native raster layers live in painting/.	Les calques raster natifs sont dans painting/.
+	New project path	Chemin du nouveau projet
+	One folder. PhotoCraft writes painting/. VectorCraft writes vectors/. This window checks the handoff and links companions. It does not paint or flatten.	Un dossier. PhotoCraft ecrit painting/. VectorCraft ecrit vectors/. Cette fenetre verifie le transfert et lie les compagnons. Elle ne peint pas et n'aplatit pas.
+	Open	Ouvrir
+	Open first every session. Keep outputs outside painting/ and vectors/.	Ouvrir d'abord a chaque session. Garder les sorties hors de painting/ et vectors/.
+	Open path	Ouvrir le chemin
+	Painting	Peinture
+	PhotoCraft writes painting/. VectorCraft writes vectors/.	PhotoCraft ecrit painting/. VectorCraft ecrit vectors/.
+	Project name	Nom du projet
+	Project stage	Scene du projet
+	Provider	Fournisseur
+	Read allowed:false as a fix list: unsaved, unsupported, companion-target.	Lire allowed:false comme une liste de corrections : non enregistre, non pris en charge, cible compagnon.
+	Refresh engines	Rafraichir les moteurs
+	Reload	Recharger
+	Reply	Reponse
+	Rescue: open, clear flags, re-check both directions, then bump.	Secours : ouvrir, effacer les drapeaux, reverifier les deux sens, puis incrementer.
+	Scan root	Racine du scan
+	Search	Rechercher
+	Send	Envoyer
+	Shared project host for PhotoCraft and VectorCraft.	Hote de projet partage pour PhotoCraft et VectorCraft.
+	Six recipes, identical over CLI, MCP, and this sidebar:	Six recettes, identiques en CLI, MCP et dans cette barre laterale :
+	StudioCraft	StudioCraft
+	StudioCraft is MIT OR Apache-2.0.	StudioCraft est MIT OU Apache-2.0.
+	StudioCraft keeps one project folder and the handoff gate.	StudioCraft garde un dossier de projet et le controle de transfert.
+	System	Systeme
+	Test connection (Ping)	Tester la connexion (Ping)
+	The host calls dispatch in-process and opens no port.	L'hote appelle dispatch dans le processus et n'ouvre aucun port.
+	The window is eframe and egui. Manifests are serde_json.	La fenetre est eframe et egui. Les manifestes sont serde_json.
+	This window checks handoffs, links companions, and lists tasks.	Cette fenetre verifie les transferts, lie les compagnons et liste les taches.
+	Those crate notices ship with their crates.io copies.	Ces mentions de crates viennent avec leurs copies crates.io.
+	To	Vers
+	Unsaved / from==to / unsupported / companion-target all block by design.	Non enregistre / de==vers / non pris en charge / cible compagnon bloquent par conception.
+	Vectors	Vecteurs
+	composite.png is a preview for companions, not the document.	composite.png est un apercu pour les compagnons, pas le document.
+	docs/CONTRACT.md  folder layout and block rules	docs/CONTRACT.md  arborescence et regles de blocage
+	docs/PRD.md  what the host is for	docs/PRD.md  a quoi sert l'hote
+	docs/SKILLS.md  the six tasks	docs/SKILLS.md  les six taches
+	docs/TOOLS.md  CLI and MCP names	docs/TOOLS.md  noms CLI et MCP
+	docs/UI_PARITY.md  menu, sidebar, and dispatch	docs/UI_PARITY.md  menu, barre laterale et dispatch
+	docs/WORKFLOWS.md  round-trip, blocked, companion, chat	docs/WORKFLOWS.md  aller-retour, bloque, compagnon, chat
+	unsaved	non enregistre
+	unsupported	non pris en charge
+	v1 has no global undo; Cut/Copy/Paste move the project path text only.	v1 n'a pas d'annulation globale ; Couper/Copier/Coller deplacent seulement le texte du chemin.
