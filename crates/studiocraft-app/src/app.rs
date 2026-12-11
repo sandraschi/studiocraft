@@ -2,6 +2,8 @@
 //!
 //! Every project action goes through `StudioApp::app_dispatch` (core `dispatch`).
 //! Layout toggles stay in the window. PhotoCraft and VectorCraft edit natives.
+//! Chrome text is English-as-key: `tl!`/`tlf!`/`tln!` resolve it per locale
+//! from the catalogs in `studiocraft-core/i18n`.
 #![deny(clippy::unwrap_used)]
 #![deny(clippy::expect_used)]
 #![deny(clippy::panic)]
@@ -11,6 +13,7 @@
 use eframe::egui;
 use serde_json::{json, Value};
 use studiocraft_core::dispatch;
+use studiocraft_core::i18n::{self, Lang};
 
 const MENU_TITLES: [&str; 8] = [
     "File", "Edit", "View", "Insert", "Modify", "Commands", "Window", "Help",
@@ -675,9 +678,20 @@ pub struct StudioApp {
     comp_path: String,
     comp_kind: String,
     last_list: Value,
+    /// "auto" follows the system language; anything else is an explicit code.
+    locale: String,
 }
 
 impl StudioApp {
+    fn loc(&self) -> Lang {
+        let setting = self.locale.trim().to_ascii_lowercase();
+        if setting.is_empty() || setting == "auto" {
+            i18n::system_lang()
+        } else {
+            Lang::from_code(&setting)
+        }
+    }
+
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         cc.egui_ctx.set_visuals(harsh_visuals());
         let status =
@@ -727,6 +741,7 @@ impl StudioApp {
             comp_path: String::new(),
             comp_kind: "design".into(),
             last_list: Value::Null,
+            locale: "auto".to_string(),
         }
     }
 
@@ -1262,17 +1277,50 @@ impl StudioApp {
         }
     }
 
+    fn language_menu(&mut self, ui: &mut egui::Ui) {
+        let loc = self.loc();
+        let current = self.locale.trim().to_ascii_lowercase();
+        if ui
+            .selectable_label(current == "auto", tl!(loc, "Auto (system)"))
+            .clicked()
+            && current != "auto"
+        {
+            self.locale = "auto".to_string();
+            ui.close();
+        }
+        for lang in Lang::offered() {
+            let on = current == lang.code();
+            if ui.selectable_label(on, lang.display_name()).clicked() && !on {
+                self.locale = lang.code().to_string();
+                ui.close();
+            }
+        }
+        ui.separator();
+        for lang in Lang::ALL {
+            if Lang::offered().contains(&lang) {
+                continue;
+            }
+            let on = current == lang.code();
+            let label = format!("{} ({} fallback)", lang.display_name(), "English");
+            if ui.selectable_label(on, label).clicked() && !on {
+                self.locale = lang.code().to_string();
+                ui.close();
+            }
+        }
+    }
+
     fn file_menu(&mut self, ui: &mut egui::Ui) {
+        let loc = self.loc();
         let ctx = ui.ctx().clone();
-        if menu_item(ui, "New Project (Ctrl+N)") {
+        if menu_item(ui, &tl!(loc, "New Project (Ctrl+N)")) {
             self.run_cmd(&ctx, "file.new");
         }
-        if menu_item(ui, "Open Project... (Ctrl+O)") {
+        if menu_item(ui, &tl!(loc, "Open Project... (Ctrl+O)")) {
             self.run_cmd(&ctx, "file.open");
         }
-        ui.menu_button("Open Recent", |ui| {
+        ui.menu_button(tl!(loc, "Open Recent"), |ui| {
             if self.recent.is_empty() {
-                ui.label("(empty)");
+                ui.label(tl!(loc, "(empty)"));
             } else {
                 let paths = self.recent.clone();
                 for path in paths {
@@ -1283,83 +1331,86 @@ impl StudioApp {
                     }
                 }
                 ui.separator();
-                if menu_item(ui, "Clear Recent Files") {
+                if menu_item(ui, &tl!(loc, "Clear Recent Files")) {
                     self.recent.clear();
                     self.note("Cleared recent projects");
                 }
             }
         });
         ui.separator();
-        if menu_item(ui, "Save (Ctrl+S)") {
+        if menu_item(ui, &tl!(loc, "Save (Ctrl+S)")) {
             self.run_cmd(&ctx, "file.save");
         }
-        ui.add_enabled(false, egui::Button::new("Save As..."))
-            .on_disabled_hover_text(
-                "The .studiocraft folder is the project. Copy that folder yourself.",
-            );
+        ui.add_enabled(false, egui::Button::new(tl!(loc, "Save As...")))
+            .on_disabled_hover_text(tl!(
+                loc,
+                "The .studiocraft folder is the project. Copy that folder yourself."
+            ));
         ui.separator();
-        if menu_item(ui, "Export Composite Preview (Ctrl+E)") {
+        if menu_item(ui, &tl!(loc, "Export Composite Preview (Ctrl+E)")) {
             self.run_cmd(&ctx, "file.export");
         }
         ui.separator();
-        if menu_item(ui, "Close Project (Ctrl+W)") {
+        if menu_item(ui, &tl!(loc, "Close Project (Ctrl+W)")) {
             self.run_cmd(&ctx, "file.close");
         }
-        if menu_item(ui, "Quit (Ctrl+Q)") {
+        if menu_item(ui, &tl!(loc, "Quit (Ctrl+Q)")) {
             self.run_cmd(&ctx, "file.quit");
         }
     }
 
     fn edit_menu(&mut self, ui: &mut egui::Ui) {
+        let loc = self.loc();
         let ctx = ui.ctx().clone();
-        if menu_item(ui, "Undo (Ctrl+Z)") {
+        if menu_item(ui, &tl!(loc, "Undo (Ctrl+Z)")) {
             self.run_cmd(&ctx, "edit.undo");
         }
-        if menu_item(ui, "Redo (Ctrl+Y)") {
+        if menu_item(ui, &tl!(loc, "Redo (Ctrl+Y)")) {
             self.run_cmd(&ctx, "edit.redo");
         }
         ui.separator();
-        if menu_item(ui, "Cut (Ctrl+X)") {
+        if menu_item(ui, &tl!(loc, "Cut (Ctrl+X)")) {
             self.run_cmd(&ctx, "edit.cut");
         }
-        if menu_item(ui, "Copy (Ctrl+C)") {
+        if menu_item(ui, &tl!(loc, "Copy (Ctrl+C)")) {
             self.run_cmd(&ctx, "edit.copy");
         }
-        if menu_item(ui, "Paste (Ctrl+V)") {
+        if menu_item(ui, &tl!(loc, "Paste (Ctrl+V)")) {
             self.run_cmd(&ctx, "edit.paste");
         }
-        if menu_item(ui, "Select All (Ctrl+A)") {
+        if menu_item(ui, &tl!(loc, "Select All (Ctrl+A)")) {
             self.run_cmd(&ctx, "edit.select");
         }
         ui.separator();
-        if menu_item(ui, "Preferences... (Ctrl+,)") {
+        if menu_item(ui, &tl!(loc, "Preferences... (Ctrl+,)")) {
             self.run_cmd(&ctx, "edit.prefs");
         }
     }
 
     fn view_menu(&mut self, ui: &mut egui::Ui) {
+        let loc = self.loc();
         let ctx = ui.ctx().clone();
-        if menu_item(ui, "Zoom In (Ctrl+=)") {
+        if menu_item(ui, &tl!(loc, "Zoom In (Ctrl+=)")) {
             self.run_cmd(&ctx, "view.zoom_in");
         }
-        if menu_item(ui, "Zoom Out (Ctrl+-)") {
+        if menu_item(ui, &tl!(loc, "Zoom Out (Ctrl+-)")) {
             self.run_cmd(&ctx, "view.zoom_out");
         }
-        if menu_item(ui, "Fit to Window (Ctrl+0)") {
+        if menu_item(ui, &tl!(loc, "Fit to Window (Ctrl+0)")) {
             self.run_cmd(&ctx, "view.fit");
         }
-        if menu_item(ui, "Reset Zoom (100%) (Ctrl+1)") {
+        if menu_item(ui, &tl!(loc, "Reset Zoom (100%) (Ctrl+1)")) {
             self.run_cmd(&ctx, "view.actual");
         }
         ui.separator();
-        ui.checkbox(&mut self.show_lanes, "Stage Lanes");
-        ui.checkbox(&mut self.show_tasks, "Tasks Sidebar");
+        ui.checkbox(&mut self.show_lanes, tl!(loc, "Stage Lanes"));
+        ui.checkbox(&mut self.show_tasks, tl!(loc, "Tasks Sidebar"));
         ui.separator();
-        ui.menu_button("Interface Theme", |ui| {
+        ui.menu_button(tl!(loc, "Interface Theme"), |ui| {
             for (label, mode) in [
-                ("Dark", ThemeMode::Dark),
-                ("Light", ThemeMode::Light),
-                ("Use System Setting", ThemeMode::System),
+                (tl!(loc, "Dark"), ThemeMode::Dark),
+                (tl!(loc, "Light"), ThemeMode::Light),
+                (tl!(loc, "Use System Setting"), ThemeMode::System),
             ] {
                 let current = self.theme_mode == mode;
                 let text = if current {
@@ -1374,108 +1425,117 @@ impl StudioApp {
                 }
             }
             if self.theme_mode == ThemeMode::System {
-                ui.label("System resolves to Dark in this build (HELP 6.3).");
+                ui.label(tl!(
+                    loc,
+                    "System resolves to Dark in this build (HELP 6.3)."
+                ));
             }
         });
     }
 
     fn insert_menu(&mut self, ui: &mut egui::Ui) {
+        let loc = self.loc();
         let ctx = ui.ctx().clone();
-        if menu_item(ui, "Attach Companion...") {
+        if menu_item(ui, &tl!(loc, "Attach Companion...")) {
             self.run_cmd(&ctx, "insert.attach");
         }
         ui.separator();
         for kind in COMPANION_KINDS {
-            if menu_item(ui, &format!("Link {kind} companion")) {
+            if menu_item(ui, &tlf!(loc, "Link {kind} companion", "kind" => kind)) {
                 self.attach_kind(kind);
             }
         }
     }
 
     fn modify_menu(&mut self, ui: &mut egui::Ui) {
+        let loc = self.loc();
         let ctx = ui.ctx().clone();
-        if menu_item(ui, "Reconcile Manifest") {
+        if menu_item(ui, &tl!(loc, "Reconcile Manifest")) {
             self.run_cmd(&ctx, "modify.reconcile");
         }
-        if menu_item(ui, "Bump Revision") {
+        if menu_item(ui, &tl!(loc, "Bump Revision")) {
             self.run_cmd(&ctx, "modify.bump");
         }
     }
 
     fn commands_menu(&mut self, ui: &mut egui::Ui) {
+        let loc = self.loc();
         let ctx = ui.ctx().clone();
-        if menu_item(ui, "Handoff to VectorCraft") {
+        if menu_item(ui, &tl!(loc, "Handoff to VectorCraft")) {
             self.run_cmd(&ctx, "cmd.to_vector");
         }
-        if menu_item(ui, "Handoff to PhotoCraft") {
+        if menu_item(ui, &tl!(loc, "Handoff to PhotoCraft")) {
             self.run_cmd(&ctx, "cmd.to_photo");
         }
         ui.separator();
-        if menu_item(ui, "Validate Project") {
+        if menu_item(ui, &tl!(loc, "Validate Project")) {
             self.run_cmd(&ctx, "cmd.validate");
         }
-        if menu_item(ui, "List Projects") {
+        if menu_item(ui, &tl!(loc, "List Projects")) {
             self.run_cmd(&ctx, "cmd.list");
         }
-        if menu_item(ui, "Refresh Engine Status") {
+        if menu_item(ui, &tl!(loc, "Refresh Engine Status")) {
             self.run_cmd(&ctx, "cmd.refresh");
         }
     }
 
     fn window_menu(&mut self, ui: &mut egui::Ui) {
-        if menu_item(ui, "Reset Panel Layout") {
+        let loc = self.loc();
+        if menu_item(ui, &tl!(loc, "Reset Panel Layout")) {
             self.reset_layout();
         }
         ui.separator();
-        ui.checkbox(&mut self.show_tasks, "Tasks");
-        ui.checkbox(&mut self.show_lanes, "Stage Lanes");
-        ui.checkbox(&mut self.show_handoff, "Handoff Dock");
-        ui.checkbox(&mut self.show_adapters, "Adapters");
-        ui.checkbox(&mut self.show_chat, "Chat");
-        ui.checkbox(&mut self.show_logs, "Logs");
+        ui.checkbox(&mut self.show_tasks, tl!(loc, "Tasks"));
+        ui.checkbox(&mut self.show_lanes, tl!(loc, "Stage Lanes"));
+        ui.checkbox(&mut self.show_handoff, tl!(loc, "Handoff Dock"));
+        ui.checkbox(&mut self.show_adapters, tl!(loc, "Adapters"));
+        ui.checkbox(&mut self.show_chat, tl!(loc, "Chat"));
+        ui.checkbox(&mut self.show_logs, tl!(loc, "Logs"));
     }
 
     fn help_menu(&mut self, ui: &mut egui::Ui) {
-        if menu_item(ui, "Command Palette... (Ctrl+K)") {
+        let loc = self.loc();
+        if menu_item(ui, &tl!(loc, "Command Palette... (Ctrl+K)")) {
             self.dialog = Some(Dialog::Palette);
         }
-        if menu_item(ui, "Keyboard Shortcuts... (F1)") {
+        if menu_item(ui, &tl!(loc, "Keyboard Shortcuts... (F1)")) {
             self.dialog = Some(Dialog::Shortcuts);
         }
         ui.separator();
-        if menu_item(ui, "Getting Started...") {
+        if menu_item(ui, &tl!(loc, "Getting Started...")) {
             self.dialog = Some(Dialog::Getting);
         }
-        if menu_item(ui, "Usage (GUI, CLI & MCP)...") {
+        if menu_item(ui, &tl!(loc, "Usage (GUI, CLI & MCP)...")) {
             self.dialog = Some(Dialog::Usage);
         }
-        if menu_item(ui, "Tips & Tricks...") {
+        if menu_item(ui, &tl!(loc, "Tips & Tricks...")) {
             self.dialog = Some(Dialog::Tips);
         }
-        if menu_item(ui, "Common Pitfalls & Safety...") {
+        if menu_item(ui, &tl!(loc, "Common Pitfalls & Safety...")) {
             self.dialog = Some(Dialog::Pitfalls);
         }
-        if menu_item(ui, "Planned Extensions...") {
+        if menu_item(ui, &tl!(loc, "Planned Extensions...")) {
             self.dialog = Some(Dialog::Planned);
         }
-        if menu_item(ui, "Bundled Skills...") {
+        if menu_item(ui, &tl!(loc, "Bundled Skills...")) {
             self.dialog = Some(Dialog::Skills);
         }
-        if menu_item(ui, "Project Files & Docs...") {
+        if menu_item(ui, &tl!(loc, "Project Files & Docs...")) {
             self.dialog = Some(Dialog::Docs);
         }
         ui.separator();
-        if menu_item(ui, "Licenses & Notices...") {
+        if menu_item(ui, &tl!(loc, "Licenses & Notices...")) {
             self.dialog = Some(Dialog::Licenses);
         }
-        if menu_item(ui, "About StudioCraft") {
+        if menu_item(ui, &tl!(loc, "About StudioCraft")) {
             self.dialog = Some(Dialog::About);
         }
     }
 
     fn tasks_panel(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Tasks");
-        ui.label("Studio jobs. Pick one, then run the gate.");
+        let loc = self.loc();
+        ui.heading(tl!(loc, "Tasks"));
+        ui.label(tl!(loc, "Studio jobs. Pick one, then run the gate."));
         let rows = task_rows(&self.skills);
         for (id, title) in rows {
             let on = self.active_task == id;
@@ -1501,7 +1561,7 @@ impl StudioApp {
             if !safety.is_empty() {
                 ui.label(safety);
             }
-            if ui.button("Run this task").clicked() {
+            if ui.button(tl!(loc, "Run this task")).clicked() {
                 self.run_task_action();
             }
         }
@@ -1765,10 +1825,11 @@ impl StudioApp {
         let Some(which) = self.dialog else {
             return;
         };
+        let loc = self.loc();
         let mut open = true;
         match which {
             Dialog::Palette => {
-                egui::Window::new("Command Palette")
+                egui::Window::new(tl!(loc, "Command Palette"))
                     .open(&mut open)
                     .collapsible(false)
                     .default_width(480.0)
@@ -1845,14 +1906,15 @@ impl StudioApp {
                     .show(ctx, |ui| self.about(ui));
             }
             Dialog::Preferences => {
-                egui::Window::new("Preferences")
+                egui::Window::new(tl!(loc, "Preferences"))
                     .open(&mut open)
                     .collapsible(false)
                     .default_width(480.0)
                     .show(ctx, |ui| {
-                        ui.label(
-                            "LLM settings stay in memory. They are not written to the project.",
-                        );
+                        ui.label(tl!(
+                            loc,
+                            "LLM settings stay in memory. They are not written to the project."
+                        ));
                         self.llm_form(ui);
                     });
             }
@@ -2034,26 +2096,29 @@ impl eframe::App for StudioApp {
         handle_zoom(&ctx);
 
         let mut titles: Vec<egui::Response> = Vec::new();
+        let loc = self.loc();
         egui::Panel::top("top_menubar").show(ui, |ui| {
             egui::MenuBar::new().ui(ui, |ui| {
-                let file = ui.menu_button("File", |ui| self.file_menu(ui));
+                let file = ui.menu_button(tl!(loc, "File"), |ui| self.file_menu(ui));
                 titles.push(file.response);
-                let edit = ui.menu_button("Edit", |ui| self.edit_menu(ui));
+                let edit = ui.menu_button(tl!(loc, "Edit"), |ui| self.edit_menu(ui));
                 titles.push(edit.response);
-                let view = ui.menu_button("View", |ui| self.view_menu(ui));
+                let view = ui.menu_button(tl!(loc, "View"), |ui| self.view_menu(ui));
                 titles.push(view.response);
-                let insert = ui.menu_button("Insert", |ui| self.insert_menu(ui));
+                let insert = ui.menu_button(tl!(loc, "Insert"), |ui| self.insert_menu(ui));
                 titles.push(insert.response);
-                let modify = ui.menu_button("Modify", |ui| self.modify_menu(ui));
+                let modify = ui.menu_button(tl!(loc, "Modify"), |ui| self.modify_menu(ui));
                 titles.push(modify.response);
-                let commands = ui.menu_button("Commands", |ui| self.commands_menu(ui));
+                let commands = ui.menu_button(tl!(loc, "Commands"), |ui| self.commands_menu(ui));
                 titles.push(commands.response);
-                let window = ui.menu_button("Window", |ui| self.window_menu(ui));
+                let window = ui.menu_button(tl!(loc, "Window"), |ui| self.window_menu(ui));
                 titles.push(window.response);
-                let help = ui.menu_button("Help", |ui| self.help_menu(ui));
+                let help = ui.menu_button(tl!(loc, "Help"), |ui| self.help_menu(ui));
                 titles.push(help.response);
+                let language = ui.menu_button(tl!(loc, "Language"), |ui| self.language_menu(ui));
+                titles.push(language.response);
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    ui.label("Safe Rust");
+                    ui.label(tl!(loc, "Safe Rust"));
                     ui.label(json_str(&self.status, "version"));
                     if zoom_pill(ui) {
                         ui.ctx().set_zoom_factor(1.0);
@@ -2071,10 +2136,16 @@ impl eframe::App for StudioApp {
         switch_on_hover(&ctx, &titles);
 
         egui::Panel::bottom("statusbar").show(ui, |ui| {
+            let loc = self.loc();
             ui.horizontal(|ui| {
                 ui.label(&self.status_line);
                 ui.separator();
-                ui.label(format!("{} log lines", self.log.len()));
+                ui.label(tln!(
+                    loc,
+                    "{n} log line",
+                    "{n} log lines",
+                    self.log.len() as i64
+                ));
             });
         });
         if self.show_logs {

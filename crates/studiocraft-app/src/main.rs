@@ -8,6 +8,33 @@
 #![deny(clippy::unimplemented)]
 #![deny(clippy::todo)]
 
+/// English-as-key translation: `tl!(loc, "Text")` returns the locale's
+/// translation, or the English source text when no row exists. Defined at
+/// the crate root so the textual scope of every module sees it.
+/// It must come before `mod app;`: macro_rules scope is textual.
+macro_rules! tl {
+    ($loc:expr, $key:literal) => {
+        studiocraft_core::i18n::t($loc, $key)
+    };
+}
+
+/// `tlf!(loc, "Hi {name}", "name" => value)` fills placeholders.
+macro_rules! tlf {
+    ($loc:expr, $key:literal, $($name:literal => $value:expr),* $(,)?) => {
+        studiocraft_core::i18n::fmt(
+            &studiocraft_core::i18n::t($loc, $key),
+            &[$(($name, $value)),*],
+        )
+    };
+}
+
+/// `tln!(loc, "{n} item", "{n} items", n)` picks the locale's plural form.
+macro_rules! tln {
+    ($loc:expr, $one:literal, $other:literal, $n:expr) => {
+        studiocraft_core::i18n::trn($loc, $one, $other, $n)
+    };
+}
+
 mod app;
 
 use app::{run_smoke_checks, StudioApp};
