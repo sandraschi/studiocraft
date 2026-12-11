@@ -12,6 +12,7 @@
 
 pub mod adapters;
 pub mod handoff;
+pub mod i18n;
 pub mod llm;
 pub mod project;
 pub mod skills;

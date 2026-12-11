@@ -1,0 +1,77 @@
+# seed: 14 rows carry English in the translation column (runtime fallback).
+# Fill the third column for es; placeholders must match.
+	Auto (system)	Automatico (sistema)
+	Commands	Comandos
+	Edit	Editar
+	File	Archivo
+	Help	Ayuda
+	Hi {name}	Hi {name}
+	Insert	Insertar
+	Language	Idioma
+	Modify	Modificar
+	Safe Rust	Rust seguro
+	Text	Text
+	View	Ver
+	Window	Ventana
+@plural	{n} item|{n} items	{n} elemento|{n} elementos
+	(empty)	(vacio)
+	About StudioCraft	Acerca de StudioCraft
+	Adapters	Adaptadores
+	Attach Companion...	Adjuntar acompanante...
+	Bump Revision	Incrementar revision
+	Bundled Skills...	Habilidades incluidas...
+	Chat	Chat
+	Clear Recent Files	Borrar archivos recientes
+	Close Project (Ctrl+W)	Cerrar proyecto (Ctrl+W)
+	Command Palette	Paleta de comandos
+	Command Palette... (Ctrl+K)	Paleta de comandos... (Ctrl+K)
+	Common Pitfalls & Safety...	Errores comunes y seguridad...
+	Copy (Ctrl+C)	Copiar (Ctrl+C)
+	Cut (Ctrl+X)	Cortar (Ctrl+X)
+	Dark	Oscuro
+	Export Composite Preview (Ctrl+E)	Exportar vista compuesta (Ctrl+E)
+	Fit to Window (Ctrl+0)	Ajustar a la ventana (Ctrl+0)
+	Getting Started...	Primeros pasos...
+	Handoff Dock	Acoplado de transferencia
+	Handoff to PhotoCraft	Transferir a PhotoCraft
+	Handoff to VectorCraft	Transferir a VectorCraft
+	Interface Theme	Tema de la interfaz
+	Keyboard Shortcuts... (F1)	Atajos de teclado... (F1)
+	LLM settings stay in memory. They are not written to the project.	Los ajustes del LLM quedan en memoria. No se escriben en el proyecto.
+	Licenses & Notices...	Licencias y avisos...
+	Light	Claro
+	Link {kind} companion	Vincular acompanante {kind}
+	List Projects	Listar proyectos
+	Logs	Registros
+	New Project (Ctrl+N)	Nuevo proyecto (Ctrl+N)
+	Open Project... (Ctrl+O)	Abrir proyecto... (Ctrl+O)
+	Open Recent	Abrir reciente
+	Paste (Ctrl+V)	Pegar (Ctrl+V)
+	Planned Extensions...	Extensiones previstas...
+	Preferences	Preferencias
+	Preferences... (Ctrl+,)	Preferencias... (Ctrl+,)
+	Project Files & Docs...	Archivos y docs del proyecto...
+	Quit (Ctrl+Q)	Salir (Ctrl+Q)
+	Reconcile Manifest	Reconciliar manifiesto
+	Redo (Ctrl+Y)	Rehacer (Ctrl+Y)
+	Refresh Engine Status	Actualizar estado del motor
+	Reset Panel Layout	Restablecer diseno de paneles
+	Reset Zoom (100%) (Ctrl+1)	Restablecer zoom (100%) (Ctrl+1)
+	Run this task	Ejecutar esta tarea
+	Save (Ctrl+S)	Guardar (Ctrl+S)
+	Save As...	Guardar como...
+	Select All (Ctrl+A)	Seleccionar todo (Ctrl+A)
+	Stage Lanes	Carriles de escena
+	Studio jobs. Pick one, then run the gate.	Tareas del estudio. Elige una y ejecuta la puerta.
+	System resolves to Dark in this build (HELP 6.3).	El sistema se resuelve en Oscuro en esta compilacion (AYUDA 6.3).
+	Tasks	Tareas
+	Tasks Sidebar	Barra lateral de tareas
+	The .studiocraft folder is the project. Copy that folder yourself.	La carpeta .studiocraft es el proyecto. Copia esa carpeta tu mismo.
+	Tips & Tricks...	Trucos...
+	Undo (Ctrl+Z)	Deshacer (Ctrl+Z)
+	Usage (GUI, CLI & MCP)...	Uso (GUI, CLI y MCP)...
+	Use System Setting	Usar ajuste del sistema
+	Validate Project	Validar proyecto
+	Zoom In (Ctrl+=)	Acercar (Ctrl+=)
+	Zoom Out (Ctrl+-)	Alejar (Ctrl+-)
+@plural	{n} log line|{n} log lines	{n} linea de registro|{n} lineas de registro

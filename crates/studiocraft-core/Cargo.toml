@@ -12,6 +12,7 @@ uuid = { workspace = true }
 chrono = { workspace = true }
 reqwest = { workspace = true }
 tokio = { workspace = true }
+sys-locale = { workspace = true }
 
 [dev-dependencies]
 tempfile = { workspace = true }

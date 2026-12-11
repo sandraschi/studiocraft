@@ -1,0 +1,75 @@
+	Auto (system)	Auto (system)
+	Commands	Commands
+	Edit	Edit
+	File	File
+	Help	Help
+	Hi {name}	Hi {name}
+	Insert	Insert
+	Language	Language
+	Modify	Modify
+	Safe Rust	Safe Rust
+	Text	Text
+	View	View
+	Window	Window
+@plural	{n} item|{n} items	{n} item|{n} items
+	(empty)	(empty)
+	About StudioCraft	About StudioCraft
+	Adapters	Adapters
+	Attach Companion...	Attach Companion...
+	Bump Revision	Bump Revision
+	Bundled Skills...	Bundled Skills...
+	Chat	Chat
+	Clear Recent Files	Clear Recent Files
+	Close Project (Ctrl+W)	Close Project (Ctrl+W)
+	Command Palette	Command Palette
+	Command Palette... (Ctrl+K)	Command Palette... (Ctrl+K)
+	Common Pitfalls & Safety...	Common Pitfalls & Safety...
+	Copy (Ctrl+C)	Copy (Ctrl+C)
+	Cut (Ctrl+X)	Cut (Ctrl+X)
+	Dark	Dark
+	Export Composite Preview (Ctrl+E)	Export Composite Preview (Ctrl+E)
+	Fit to Window (Ctrl+0)	Fit to Window (Ctrl+0)
+	Getting Started...	Getting Started...
+	Handoff Dock	Handoff Dock
+	Handoff to PhotoCraft	Handoff to PhotoCraft
+	Handoff to VectorCraft	Handoff to VectorCraft
+	Interface Theme	Interface Theme
+	Keyboard Shortcuts... (F1)	Keyboard Shortcuts... (F1)
+	LLM settings stay in memory. They are not written to the project.	LLM settings stay in memory. They are not written to the project.
+	Licenses & Notices...	Licenses & Notices...
+	Light	Light
+	Link {kind} companion	Link {kind} companion
+	List Projects	List Projects
+	Logs	Logs
+	New Project (Ctrl+N)	New Project (Ctrl+N)
+	Open Project... (Ctrl+O)	Open Project... (Ctrl+O)
+	Open Recent	Open Recent
+	Paste (Ctrl+V)	Paste (Ctrl+V)
+	Planned Extensions...	Planned Extensions...
+	Preferences	Preferences
+	Preferences... (Ctrl+,)	Preferences... (Ctrl+,)
+	Project Files & Docs...	Project Files & Docs...
+	Quit (Ctrl+Q)	Quit (Ctrl+Q)
+	Reconcile Manifest	Reconcile Manifest
+	Redo (Ctrl+Y)	Redo (Ctrl+Y)
+	Refresh Engine Status	Refresh Engine Status
+	Reset Panel Layout	Reset Panel Layout
+	Reset Zoom (100%) (Ctrl+1)	Reset Zoom (100%) (Ctrl+1)
+	Run this task	Run this task
+	Save (Ctrl+S)	Save (Ctrl+S)
+	Save As...	Save As...
+	Select All (Ctrl+A)	Select All (Ctrl+A)
+	Stage Lanes	Stage Lanes
+	Studio jobs. Pick one, then run the gate.	Studio jobs. Pick one, then run the gate.
+	System resolves to Dark in this build (HELP 6.3).	System resolves to Dark in this build (HELP 6.3).
+	Tasks	Tasks
+	Tasks Sidebar	Tasks Sidebar
+	The .studiocraft folder is the project. Copy that folder yourself.	The .studiocraft folder is the project. Copy that folder yourself.
+	Tips & Tricks...	Tips & Tricks...
+	Undo (Ctrl+Z)	Undo (Ctrl+Z)
+	Usage (GUI, CLI & MCP)...	Usage (GUI, CLI & MCP)...
+	Use System Setting	Use System Setting
+	Validate Project	Validate Project
+	Zoom In (Ctrl+=)	Zoom In (Ctrl+=)
+	Zoom Out (Ctrl+-)	Zoom Out (Ctrl+-)
+@plural	{n} log line|{n} log lines	{n} log line|{n} log lines
