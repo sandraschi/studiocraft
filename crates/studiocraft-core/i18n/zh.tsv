@@ -75,3 +75,97 @@
 	Zoom In (Ctrl+=)	Zoom In (Ctrl+=)
 	Zoom Out (Ctrl+-)	Zoom Out (Ctrl+-)
 @plural	{n} log line|{n} log lines	{n} log line
+	1. Photo<->Vector fidelity passes against live engines.	1. Photo<->Vector fidelity passes against live engines.
+	1. status: check the engine probes (down = not installed, never faked).	1. status: check the engine probes (down = not installed, never faked).
+	2. Create D:/tmp/demo.studiocraft, then Open it.	2. Create D:/tmp/demo.studiocraft, then Open it.
+	2. OS credential vault for LLM keys (memory/env only today).	2. OS credential vault for LLM keys (memory/env only today).
+	3. Edit natives in PhotoCraft (painting/) or VectorCraft (vectors/).	3. Edit natives in PhotoCraft (painting/) or VectorCraft (vectors/).
+	3. System-theme OS query (resolves to Dark in this build).	3. System-theme OS query (resolves to Dark in this build).
+	4. Handoff dock: photo -> vector must read allowed: true.	4. Handoff dock: photo -> vector must read allowed: true.
+	4. Zoom persistence (session-only today).	4. Zoom persistence (session-only today).
+	5. Export shows the composite.png preview path. Bump revision only when both directions are green.	5. Export shows the composite.png preview path. Bump revision only when both directions are green.
+	5. Real 4MP composite writer (manifest-level today).	5. Real 4MP composite writer (manifest-level today).
+	6. Companion kinds promoted one per release with gate tests.	6. Companion kinds promoted one per release with gate tests.
+	7. egui_kittest golden snapshots (shell checks exist today).	7. egui_kittest golden snapshots (shell checks exist today).
+	API key (memory only)	API key (memory only)
+	Attach companion	Attach companion
+	Base URL	Base URL
+	Block instead of flattening.	Block instead of flattening.
+	CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Pass --json for scripts.	CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Pass --json for scripts.
+	Chat recipe: caps + last gate JSON into System, question into Message. The gate decides.	Chat recipe: caps + last gate JSON into System, question into Message. The gate decides.
+	Check handoff	Check handoff
+	Clear	Clear
+	Close	Close
+	Companion attach writes a pointer JSON file. It does not copy the companion bytes.	Companion attach writes a pointer JSON file. It does not copy the companion bytes.
+	Companion file	Companion file
+	Composite	Composite
+	Contract	Contract
+	Create project	Create project
+	Ctrl+K finds every command. Ctrl+Wheel zooms. Local 27B models need patience (chat 150s).	Ctrl+K finds every command. Ctrl+Wheel zooms. Local 27B models need patience (chat 150s).
+	Export never flattens: composite.png is a preview, natives are the document.	Export never flattens: composite.png is a preview, natives are the document.
+	From	From
+	Full text: HELP.md section 1 (ships with the installer).	Full text: HELP.md section 1 (ships with the installer).
+	Full text: HELP.md section 3.	Full text: HELP.md section 3.
+	Full text: HELP.md section 4.	Full text: HELP.md section 4.
+	Full text: HELP.md section 5.	Full text: HELP.md section 5.
+	Full text: HELP.md section 6. Not listed here = not planned.	Full text: HELP.md section 6. Not listed here = not planned.
+	Full text: HELP.md section 7, docs/SKILLS.md.	Full text: HELP.md section 7, docs/SKILLS.md.
+	GUI: File (new/open/recent/save/export/close), View (zoom, lanes, theme), Insert (companions), Modify (reconcile/bump), Commands (handoffs, validate, list, refresh), Window (panels), Help (this suite).	GUI: File (new/open/recent/save/export/close), View (zoom, lanes, theme), Insert (companions), Modify (reconcile/bump), Commands (handoffs, validate, list, refresh), Window (panels), Help (this suite).
+	Gate JSON	Gate JSON
+	HELP.md (root, ships with the installer)	HELP.md (root, ships with the installer)
+	Handoff	Handoff
+	Id-stable objects live in vectors/.	Id-stable objects live in vectors/.
+	It does not paint, draw, or flatten a project into one file.	It does not paint, draw, or flatten a project into one file.
+	Keys stay in memory/env, never in the manifest or ui.json. Anthropic has no list endpoint: type the model id.	Keys stay in memory/env, never in the manifest or ui.json. Anthropic has no list endpoint: type the model id.
+	Kind	Kind
+	Last handoff	Last handoff
+	List projects	List projects
+	Load models	Load models
+	Local-first. Keys stay in memory.	Local-first. Keys stay in memory.
+	MCP: studiocraft-cli mcp, then initialize -> tools/list (12 tools) -> tools/call (studio.handoff_check). stdout is pure JSON-RPC; stderr holds diagnostics.	MCP: studiocraft-cli mcp, then initialize -> tools/list (12 tools) -> tools/call (studio.handoff_check). stdout is pure JSON-RPC; stderr holds diagnostics.
+	Message	Message
+	Missing engine stays down. Nothing is faked.	Missing engine stays down. Nothing is faked.
+	Model	Model
+	Native raster layers live in painting/.	Native raster layers live in painting/.
+	New project path	New project path
+	One folder. PhotoCraft writes painting/. VectorCraft writes vectors/. This window checks the handoff and links companions. It does not paint or flatten.	One folder. PhotoCraft writes painting/. VectorCraft writes vectors/. This window checks the handoff and links companions. It does not paint or flatten.
+	Open	Open
+	Open first every session. Keep outputs outside painting/ and vectors/.	Open first every session. Keep outputs outside painting/ and vectors/.
+	Open path	Open path
+	Painting	Painting
+	PhotoCraft writes painting/. VectorCraft writes vectors/.	PhotoCraft writes painting/. VectorCraft writes vectors/.
+	Project name	Project name
+	Project stage	Project stage
+	Provider	Provider
+	Read allowed:false as a fix list: unsaved, unsupported, companion-target.	Read allowed:false as a fix list: unsaved, unsupported, companion-target.
+	Refresh engines	Refresh engines
+	Reload	Reload
+	Reply	Reply
+	Rescue: open, clear flags, re-check both directions, then bump.	Rescue: open, clear flags, re-check both directions, then bump.
+	Scan root	Scan root
+	Search	Search
+	Send	Send
+	Shared project host for PhotoCraft and VectorCraft.	Shared project host for PhotoCraft and VectorCraft.
+	Six recipes, identical over CLI, MCP, and this sidebar:	Six recipes, identical over CLI, MCP, and this sidebar:
+	StudioCraft	StudioCraft
+	StudioCraft is MIT OR Apache-2.0.	StudioCraft is MIT OR Apache-2.0.
+	StudioCraft keeps one project folder and the handoff gate.	StudioCraft keeps one project folder and the handoff gate.
+	System	System
+	Test connection (Ping)	Test connection (Ping)
+	The host calls dispatch in-process and opens no port.	The host calls dispatch in-process and opens no port.
+	The window is eframe and egui. Manifests are serde_json.	The window is eframe and egui. Manifests are serde_json.
+	This window checks handoffs, links companions, and lists tasks.	This window checks handoffs, links companions, and lists tasks.
+	Those crate notices ship with their crates.io copies.	Those crate notices ship with their crates.io copies.
+	To	To
+	Unsaved / from==to / unsupported / companion-target all block by design.	Unsaved / from==to / unsupported / companion-target all block by design.
+	Vectors	Vectors
+	composite.png is a preview for companions, not the document.	composite.png is a preview for companions, not the document.
+	docs/CONTRACT.md  folder layout and block rules	docs/CONTRACT.md  folder layout and block rules
+	docs/PRD.md  what the host is for	docs/PRD.md  what the host is for
+	docs/SKILLS.md  the six tasks	docs/SKILLS.md  the six tasks
+	docs/TOOLS.md  CLI and MCP names	docs/TOOLS.md  CLI and MCP names
+	docs/UI_PARITY.md  menu, sidebar, and dispatch	docs/UI_PARITY.md  menu, sidebar, and dispatch
+	docs/WORKFLOWS.md  round-trip, blocked, companion, chat	docs/WORKFLOWS.md  round-trip, blocked, companion, chat
+	unsaved	unsaved
+	unsupported	unsupported
+	v1 has no global undo; Cut/Copy/Paste move the project path text only.	v1 has no global undo; Cut/Copy/Paste move the project path text only.
