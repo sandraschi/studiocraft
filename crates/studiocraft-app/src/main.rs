@@ -48,6 +48,9 @@ fn print_usage() {
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
 
+    // Install the translation catalogs before anything draws.
+    studiocraft_core::i18n::init();
+
     if args.iter().any(|arg| arg == "--smoke") {
         match run_smoke_checks() {
             Ok(lines) => {

@@ -838,6 +838,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "craft-i18n-tsv"
+version = "0.1.0"
+dependencies = [
+ "sys-locale",
+]
+
+[[package]]
 name = "crc32fast"
 version = "1.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3782,10 +3789,10 @@ name = "studiocraft-core"
 version = "0.2.0"
 dependencies = [
  "chrono",
+ "craft-i18n-tsv",
  "reqwest",
  "serde",
  "serde_json",
- "sys-locale",
  "tempfile",
  "tokio",
  "uuid",

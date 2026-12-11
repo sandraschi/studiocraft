@@ -1288,7 +1288,7 @@ impl StudioApp {
             self.locale = "auto".to_string();
             ui.close();
         }
-        for lang in Lang::offered() {
+        for lang in i18n::offered() {
             let on = current == lang.code();
             if ui.selectable_label(on, lang.display_name()).clicked() && !on {
                 self.locale = lang.code().to_string();
@@ -1297,7 +1297,7 @@ impl StudioApp {
         }
         ui.separator();
         for lang in Lang::ALL {
-            if Lang::offered().contains(&lang) {
+            if i18n::offered().contains(&lang) {
                 continue;
             }
             let on = current == lang.code();
