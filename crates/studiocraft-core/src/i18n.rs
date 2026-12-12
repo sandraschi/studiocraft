@@ -96,8 +96,9 @@ static EMBEDDED: &craft_i18n::Embedded = &[
     ("zh", "", include_str!("../i18n/zh.tsv")),
 ];
 
-/// Locales the picker offers: those whose script the bundled font draws.
-pub static OFFERED: &[Lang] = &[Lang::En, Lang::De, Lang::Fr, Lang::Es];
+/// Locales with complete catalogs. Japanese is included; whether the picker
+/// offers it depends on the machine's fonts (see `offered_locales` in the app).
+pub static OFFERED: &[Lang] = &[Lang::En, Lang::De, Lang::Fr, Lang::Es, Lang::Ja];
 
 static ENGINE: LazyLock<craft_i18n::I18n> = LazyLock::new(|| {
     let offered: Vec<&str> = OFFERED.iter().map(|l| l.code()).collect();
@@ -141,6 +142,9 @@ pub fn system_lang() -> Lang {
 }
 
 /// The locales the picker offers.
+/// Locales whose catalogs are complete. Whether the picker *offers* one also
+/// depends on the machine's fonts, which only the app crate can know (it owns
+/// egui); see `offered_locales` in the app.
 pub fn offered() -> &'static [Lang] {
     OFFERED
 }

@@ -685,11 +685,28 @@ pub struct StudioApp {
 impl StudioApp {
     fn loc(&self) -> Lang {
         let setting = self.locale.trim().to_ascii_lowercase();
-        if setting.is_empty() || setting == "auto" {
+        let lang = if setting.is_empty() || setting == "auto" {
             i18n::system_lang()
         } else {
             Lang::from_code(&setting)
+        };
+        // A CJK locale on a machine with no CJK face would draw boxes;
+        // fall back to English rather than offering what cannot render.
+        if lang == Lang::Ja && !craft_fonts::cjk_available() {
+            Lang::En
+        } else {
+            lang
         }
+    }
+
+    /// Locales the picker offers: complete catalogs, minus any whose script
+    /// this machine cannot draw.
+    fn offered_locales() -> Vec<Lang> {
+        i18n::offered()
+            .iter()
+            .copied()
+            .filter(|lang| *lang != Lang::Ja || craft_fonts::cjk_available())
+            .collect()
     }
 
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
@@ -1291,7 +1308,7 @@ impl StudioApp {
             self.locale = "auto".to_string();
             ui.close();
         }
-        for lang in i18n::offered() {
+        for lang in Self::offered_locales() {
             let on = current == lang.code();
             if ui.selectable_label(on, lang.display_name()).clicked() && !on {
                 self.locale = lang.code().to_string();
@@ -1300,7 +1317,7 @@ impl StudioApp {
         }
         ui.separator();
         for lang in Lang::ALL {
-            if i18n::offered().contains(&lang) {
+            if Self::offered_locales().contains(&lang) {
                 continue;
             }
             let on = current == lang.code();
@@ -2347,7 +2364,7 @@ mod tests {
         craft_fonts::install(&ctx);
         let mut out = ctx.run_ui(Default::default(), |_ctx| {});
         out.textures_delta.clear();
-        for lang in studiocraft_core::i18n::offered() {
+        for lang in StudioApp::offered_locales() {
             let sample = match lang {
                 Lang::En | Lang::De | Lang::Fr | Lang::Es => "Aaß€",
                 Lang::Ja => "漢字かな",
