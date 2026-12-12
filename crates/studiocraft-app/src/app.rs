@@ -692,7 +692,7 @@ impl StudioApp {
         };
         // A CJK locale on a machine with no CJK face would draw boxes;
         // fall back to English rather than offering what cannot render.
-        if lang == Lang::Ja && !craft_fonts::cjk_available() {
+        if matches!(lang, Lang::Ja | Lang::Ko | Lang::Zh) && !craft_fonts::cjk_available() {
             Lang::En
         } else {
             lang
@@ -705,7 +705,9 @@ impl StudioApp {
         i18n::offered()
             .iter()
             .copied()
-            .filter(|lang| *lang != Lang::Ja || craft_fonts::cjk_available())
+            .filter(|lang| {
+                !matches!(lang, Lang::Ja | Lang::Ko | Lang::Zh) || craft_fonts::cjk_available()
+            })
             .collect()
     }
 

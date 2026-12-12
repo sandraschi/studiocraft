@@ -96,9 +96,18 @@ static EMBEDDED: &craft_i18n::Embedded = &[
     ("zh", "", include_str!("../i18n/zh.tsv")),
 ];
 
-/// Locales with complete catalogs. Japanese is included; whether the picker
-/// offers it depends on the machine's fonts (see `offered_locales` in the app).
-pub static OFFERED: &[Lang] = &[Lang::En, Lang::De, Lang::Fr, Lang::Es, Lang::Ja];
+/// Locales with complete catalogs. Japanese, Korean and Chinese are included;
+/// whether the picker offers them depends on the machine's fonts (see
+/// `offered_locales` in the app).
+pub static OFFERED: &[Lang] = &[
+    Lang::En,
+    Lang::De,
+    Lang::Fr,
+    Lang::Es,
+    Lang::Ja,
+    Lang::Ko,
+    Lang::Zh,
+];
 
 static ENGINE: LazyLock<craft_i18n::I18n> = LazyLock::new(|| {
     let offered: Vec<&str> = OFFERED.iter().map(|l| l.code()).collect();

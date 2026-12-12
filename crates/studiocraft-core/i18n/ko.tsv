@@ -1,171 +1,171 @@
 # seed: 14 rows carry English in the translation column (runtime fallback).
 # Fill the third column for ko; placeholders must match.
-	Auto (system)	Auto (system)
-	Commands	Commands
-	Edit	Edit
-	File	File
-	Help	Help
-	Hi {name}	Hi {name}
-	Insert	Insert
-	Language	Language
-	Modify	Modify
-	Safe Rust	Safe Rust
-	Text	Text
-	View	View
-	Window	Window
-@plural	{n} item|{n} items	{n} item
-	(empty)	(empty)
-	About StudioCraft	About StudioCraft
-	Adapters	Adapters
-	Attach Companion...	Attach Companion...
-	Bump Revision	Bump Revision
-	Bundled Skills...	Bundled Skills...
-	Chat	Chat
-	Clear Recent Files	Clear Recent Files
-	Close Project (Ctrl+W)	Close Project (Ctrl+W)
-	Command Palette	Command Palette
-	Command Palette... (Ctrl+K)	Command Palette... (Ctrl+K)
-	Common Pitfalls & Safety...	Common Pitfalls & Safety...
-	Copy (Ctrl+C)	Copy (Ctrl+C)
-	Cut (Ctrl+X)	Cut (Ctrl+X)
-	Dark	Dark
-	Export Composite Preview (Ctrl+E)	Export Composite Preview (Ctrl+E)
-	Fit to Window (Ctrl+0)	Fit to Window (Ctrl+0)
-	Getting Started...	Getting Started...
-	Handoff Dock	Handoff Dock
-	Handoff to PhotoCraft	Handoff to PhotoCraft
-	Handoff to VectorCraft	Handoff to VectorCraft
-	Interface Theme	Interface Theme
-	Keyboard Shortcuts... (F1)	Keyboard Shortcuts... (F1)
-	LLM settings stay in memory. They are not written to the project.	LLM settings stay in memory. They are not written to the project.
-	Licenses & Notices...	Licenses & Notices...
-	Light	Light
-	Link {kind} companion	Link {kind} companion
-	List Projects	List Projects
-	Logs	Logs
-	New Project (Ctrl+N)	New Project (Ctrl+N)
-	Open Project... (Ctrl+O)	Open Project... (Ctrl+O)
-	Open Recent	Open Recent
-	Paste (Ctrl+V)	Paste (Ctrl+V)
-	Planned Extensions...	Planned Extensions...
-	Preferences	Preferences
-	Preferences... (Ctrl+,)	Preferences... (Ctrl+,)
-	Project Files & Docs...	Project Files & Docs...
-	Quit (Ctrl+Q)	Quit (Ctrl+Q)
-	Reconcile Manifest	Reconcile Manifest
-	Redo (Ctrl+Y)	Redo (Ctrl+Y)
-	Refresh Engine Status	Refresh Engine Status
-	Reset Panel Layout	Reset Panel Layout
-	Reset Zoom (100%) (Ctrl+1)	Reset Zoom (100%) (Ctrl+1)
-	Run this task	Run this task
-	Save (Ctrl+S)	Save (Ctrl+S)
-	Save As...	Save As...
-	Select All (Ctrl+A)	Select All (Ctrl+A)
-	Stage Lanes	Stage Lanes
-	Studio jobs. Pick one, then run the gate.	Studio jobs. Pick one, then run the gate.
-	System resolves to Dark in this build (HELP 6.3).	System resolves to Dark in this build (HELP 6.3).
-	Tasks	Tasks
-	Tasks Sidebar	Tasks Sidebar
-	The .studiocraft folder is the project. Copy that folder yourself.	The .studiocraft folder is the project. Copy that folder yourself.
-	Tips & Tricks...	Tips & Tricks...
-	Undo (Ctrl+Z)	Undo (Ctrl+Z)
-	Usage (GUI, CLI & MCP)...	Usage (GUI, CLI & MCP)...
-	Use System Setting	Use System Setting
-	Validate Project	Validate Project
-	Zoom In (Ctrl+=)	Zoom In (Ctrl+=)
-	Zoom Out (Ctrl+-)	Zoom Out (Ctrl+-)
-@plural	{n} log line|{n} log lines	{n} log line
-	1. Photo<->Vector fidelity passes against live engines.	1. Photo<->Vector fidelity passes against live engines.
-	1. status: check the engine probes (down = not installed, never faked).	1. status: check the engine probes (down = not installed, never faked).
-	2. Create D:/tmp/demo.studiocraft, then Open it.	2. Create D:/tmp/demo.studiocraft, then Open it.
-	2. OS credential vault for LLM keys (memory/env only today).	2. OS credential vault for LLM keys (memory/env only today).
-	3. Edit natives in PhotoCraft (painting/) or VectorCraft (vectors/).	3. Edit natives in PhotoCraft (painting/) or VectorCraft (vectors/).
-	3. System-theme OS query (resolves to Dark in this build).	3. System-theme OS query (resolves to Dark in this build).
-	4. Handoff dock: photo -> vector must read allowed: true.	4. Handoff dock: photo -> vector must read allowed: true.
-	4. Zoom persistence (session-only today).	4. Zoom persistence (session-only today).
-	5. Export shows the composite.png preview path. Bump revision only when both directions are green.	5. Export shows the composite.png preview path. Bump revision only when both directions are green.
-	5. Real 4MP composite writer (manifest-level today).	5. Real 4MP composite writer (manifest-level today).
-	6. Companion kinds promoted one per release with gate tests.	6. Companion kinds promoted one per release with gate tests.
-	7. egui_kittest golden snapshots (shell checks exist today).	7. egui_kittest golden snapshots (shell checks exist today).
-	API key (memory only)	API key (memory only)
-	Attach companion	Attach companion
-	Base URL	Base URL
-	Block instead of flattening.	Block instead of flattening.
-	CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Pass --json for scripts.	CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Pass --json for scripts.
-	Chat recipe: caps + last gate JSON into System, question into Message. The gate decides.	Chat recipe: caps + last gate JSON into System, question into Message. The gate decides.
-	Check handoff	Check handoff
-	Clear	Clear
-	Close	Close
-	Companion attach writes a pointer JSON file. It does not copy the companion bytes.	Companion attach writes a pointer JSON file. It does not copy the companion bytes.
-	Companion file	Companion file
-	Composite	Composite
-	Contract	Contract
-	Create project	Create project
-	Ctrl+K finds every command. Ctrl+Wheel zooms. Local 27B models need patience (chat 150s).	Ctrl+K finds every command. Ctrl+Wheel zooms. Local 27B models need patience (chat 150s).
-	Export never flattens: composite.png is a preview, natives are the document.	Export never flattens: composite.png is a preview, natives are the document.
-	From	From
-	Full text: HELP.md section 1 (ships with the installer).	Full text: HELP.md section 1 (ships with the installer).
-	Full text: HELP.md section 3.	Full text: HELP.md section 3.
-	Full text: HELP.md section 4.	Full text: HELP.md section 4.
-	Full text: HELP.md section 5.	Full text: HELP.md section 5.
-	Full text: HELP.md section 6. Not listed here = not planned.	Full text: HELP.md section 6. Not listed here = not planned.
-	Full text: HELP.md section 7, docs/SKILLS.md.	Full text: HELP.md section 7, docs/SKILLS.md.
-	GUI: File (new/open/recent/save/export/close), View (zoom, lanes, theme), Insert (companions), Modify (reconcile/bump), Commands (handoffs, validate, list, refresh), Window (panels), Help (this suite).	GUI: File (new/open/recent/save/export/close), View (zoom, lanes, theme), Insert (companions), Modify (reconcile/bump), Commands (handoffs, validate, list, refresh), Window (panels), Help (this suite).
-	Gate JSON	Gate JSON
-	HELP.md (root, ships with the installer)	HELP.md (root, ships with the installer)
-	Handoff	Handoff
-	Id-stable objects live in vectors/.	Id-stable objects live in vectors/.
-	It does not paint, draw, or flatten a project into one file.	It does not paint, draw, or flatten a project into one file.
-	Keys stay in memory/env, never in the manifest or ui.json. Anthropic has no list endpoint: type the model id.	Keys stay in memory/env, never in the manifest or ui.json. Anthropic has no list endpoint: type the model id.
-	Kind	Kind
-	Last handoff	Last handoff
-	List projects	List projects
-	Load models	Load models
-	Local-first. Keys stay in memory.	Local-first. Keys stay in memory.
-	MCP: studiocraft-cli mcp, then initialize -> tools/list (12 tools) -> tools/call (studio.handoff_check). stdout is pure JSON-RPC; stderr holds diagnostics.	MCP: studiocraft-cli mcp, then initialize -> tools/list (12 tools) -> tools/call (studio.handoff_check). stdout is pure JSON-RPC; stderr holds diagnostics.
-	Message	Message
-	Missing engine stays down. Nothing is faked.	Missing engine stays down. Nothing is faked.
-	Model	Model
-	Native raster layers live in painting/.	Native raster layers live in painting/.
-	New project path	New project path
-	One folder. PhotoCraft writes painting/. VectorCraft writes vectors/. This window checks the handoff and links companions. It does not paint or flatten.	One folder. PhotoCraft writes painting/. VectorCraft writes vectors/. This window checks the handoff and links companions. It does not paint or flatten.
-	Open	Open
-	Open first every session. Keep outputs outside painting/ and vectors/.	Open first every session. Keep outputs outside painting/ and vectors/.
-	Open path	Open path
-	Painting	Painting
-	PhotoCraft writes painting/. VectorCraft writes vectors/.	PhotoCraft writes painting/. VectorCraft writes vectors/.
-	Project name	Project name
-	Project stage	Project stage
-	Provider	Provider
-	Read allowed:false as a fix list: unsaved, unsupported, companion-target.	Read allowed:false as a fix list: unsaved, unsupported, companion-target.
-	Refresh engines	Refresh engines
-	Reload	Reload
-	Reply	Reply
-	Rescue: open, clear flags, re-check both directions, then bump.	Rescue: open, clear flags, re-check both directions, then bump.
-	Scan root	Scan root
-	Search	Search
-	Send	Send
-	Shared project host for PhotoCraft and VectorCraft.	Shared project host for PhotoCraft and VectorCraft.
-	Six recipes, identical over CLI, MCP, and this sidebar:	Six recipes, identical over CLI, MCP, and this sidebar:
+	Auto (system)	자동 (시스템)
+	Commands	명령
+	Edit	편집
+	File	파일
+	Help	도움말
+	Hi {name}	{name}님, 안녕하세요
+	Insert	삽입
+	Language	언어
+	Modify	수정
+	Safe Rust	안전한 Rust
+	Text	텍스트
+	View	보기
+	Window	창
+@plural	{n} item|{n} items	{n}개 항목
+	(empty)	(비어 있음)
+	About StudioCraft	StudioCraft 정보
+	Adapters	어댑터
+	Attach Companion...	컴패니언 첨부...
+	Bump Revision	리비전 올리기
+	Bundled Skills...	번들 스킬...
+	Chat	채팅
+	Clear Recent Files	최근 파일 지우기
+	Close Project (Ctrl+W)	프로젝트 닫기 (Ctrl+W)
+	Command Palette	명령 팔레트
+	Command Palette... (Ctrl+K)	명령 팔레트... (Ctrl+K)
+	Common Pitfalls & Safety...	자주 겪는 문제와 안전...
+	Copy (Ctrl+C)	복사 (Ctrl+C)
+	Cut (Ctrl+X)	잘라내기 (Ctrl+X)
+	Dark	다크
+	Export Composite Preview (Ctrl+E)	합성 미리보기 내보내기 (Ctrl+E)
+	Fit to Window (Ctrl+0)	창에 맞추기 (Ctrl+0)
+	Getting Started...	시작하기...
+	Handoff Dock	인수인계 도크
+	Handoff to PhotoCraft	PhotoCraft로 인수인계
+	Handoff to VectorCraft	VectorCraft로 인수인계
+	Interface Theme	인터페이스 테마
+	Keyboard Shortcuts... (F1)	키보드 단축키... (F1)
+	LLM settings stay in memory. They are not written to the project.	LLM 설정은 메모리에만 남아 프로젝트에 기록되지 않습니다.
+	Licenses & Notices...	라이선스 및 고지...
+	Light	라이트
+	Link {kind} companion	{kind} 컴패니언 링크
+	List Projects	프로젝트 목록
+	Logs	로그
+	New Project (Ctrl+N)	새 프로젝트 (Ctrl+N)
+	Open Project... (Ctrl+O)	프로젝트 열기... (Ctrl+O)
+	Open Recent	최근에 연 항목
+	Paste (Ctrl+V)	붙여넣기 (Ctrl+V)
+	Planned Extensions...	예정된 확장...
+	Preferences	환경설정
+	Preferences... (Ctrl+,)	환경설정... (Ctrl+,)
+	Project Files & Docs...	프로젝트 파일 및 문서...
+	Quit (Ctrl+Q)	종료 (Ctrl+Q)
+	Reconcile Manifest	매니페스트 조정
+	Redo (Ctrl+Y)	다시 실행 (Ctrl+Y)
+	Refresh Engine Status	엔진 상태 새로고침
+	Reset Panel Layout	패널 레이아웃 재설정
+	Reset Zoom (100%) (Ctrl+1)	확대/축소 재설정 (100%) (Ctrl+1)
+	Run this task	이 작업 실행
+	Save (Ctrl+S)	저장 (Ctrl+S)
+	Save As...	다른 이름으로 저장...
+	Select All (Ctrl+A)	모두 선택 (Ctrl+A)
+	Stage Lanes	스테이지 레인
+	Studio jobs. Pick one, then run the gate.	Studio 작업. 하나를 선택한 뒤 게이트를 실행하세요.
+	System resolves to Dark in this build (HELP 6.3).	이 빌드에서는 시스템이 다크로 해석됩니다(도움말 6.3).
+	Tasks	작업
+	Tasks Sidebar	작업 사이드바
+	The .studiocraft folder is the project. Copy that folder yourself.	.studiocraft 폴더가 프로젝트입니다. 그 폴더를 직접 복사하세요.
+	Tips & Tricks...	팁과 요령...
+	Undo (Ctrl+Z)	실행 취소 (Ctrl+Z)
+	Usage (GUI, CLI & MCP)...	사용법(GUI, CLI 및 MCP)...
+	Use System Setting	시스템 설정 사용
+	Validate Project	프로젝트 검증
+	Zoom In (Ctrl+=)	확대 (Ctrl+=)
+	Zoom Out (Ctrl+-)	축소 (Ctrl+-)
+@plural	{n} log line|{n} log lines	{n}줄의 로그
+	1. Photo<->Vector fidelity passes against live engines.	1. 실제 엔진에 대한 Photo<->Vector 충실도 합격.
+	1. status: check the engine probes (down = not installed, never faked).	1. status: 엔진 프로브 확인 (down = 설치되지 않음, 절대 속이지 않음).
+	2. Create D:/tmp/demo.studiocraft, then Open it.	2. D:/tmp/demo.studiocraft를 만든 뒤 엽니다.
+	2. OS credential vault for LLM keys (memory/env only today).	2. LLM 키용 OS 자격 증명 보관소 (현재는 메모리/환경 변수만).
+	3. Edit natives in PhotoCraft (painting/) or VectorCraft (vectors/).	3. 네이티브는 PhotoCraft(painting/)나 VectorCraft(vectors/)에서 편집합니다.
+	3. System-theme OS query (resolves to Dark in this build).	3. 시스템 테마 OS 쿼리 (이 빌드에서는 다크로 해석됨).
+	4. Handoff dock: photo -> vector must read allowed: true.	4. 인수인계 도크: photo -> vector가 allowed: true로 표시되어야 합니다.
+	4. Zoom persistence (session-only today).	4. 확대/축소 유지 (현재는 세션 전용).
+	5. Export shows the composite.png preview path. Bump revision only when both directions are green.	5. 내보내기는 composite.png 미리보기 경로를 표시합니다. 양방향이 모두 녹색일 때만 리비전을 올립니다.
+	5. Real 4MP composite writer (manifest-level today).	5. 실제 4MP 합성 작성기 (현재는 매니페스트 수준).
+	6. Companion kinds promoted one per release with gate tests.	6. 컴패니언 종류는 릴리스마다 게이트 테스트와 함께 하나씩 승격됩니다.
+	7. egui_kittest golden snapshots (shell checks exist today).	7. egui_kittest 골든 스냅샷 (현재는 셸 검사가 있습니다).
+	API key (memory only)	API 키(메모리 전용)
+	Attach companion	컴패니언 첨부
+	Base URL	기본 URL
+	Block instead of flattening.	평탄화하지 말고 차단합니다.
+	CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. Pass --json for scripts.	CLI: status, caps, skills, init, open, list, handoff-check, companion-attach, composite-bump, llm-chat, llm-models, tools, mcp. 스크립트에는 --json을 넘깁니다.
+	Chat recipe: caps + last gate JSON into System, question into Message. The gate decides.	채팅 레시피: caps와 마지막 게이트 JSON을 System에, 질문을 Message에 넣습니다. 판단은 게이트가 합니다.
+	Check handoff	인수인계 확인
+	Clear	지우기
+	Close	닫기
+	Companion attach writes a pointer JSON file. It does not copy the companion bytes.	컴패니언 첨부는 포인터 JSON 파일을 씁니다. 컴패니언 바이트는 복사하지 않습니다.
+	Companion file	컴패니언 파일
+	Composite	합성
+	Contract	계약
+	Create project	프로젝트 만들기
+	Ctrl+K finds every command. Ctrl+Wheel zooms. Local 27B models need patience (chat 150s).	Ctrl+K가 모든 명령을 찾습니다. Ctrl+휠로 확대합니다. 로컬 27B 모델은 인내가 필요합니다(채팅 150초).
+	Export never flattens: composite.png is a preview, natives are the document.	내보내기는 절대 평탄화하지 않습니다: composite.png는 미리보기이고, 네이티브가 문서입니다.
+	From	보낸 사람
+	Full text: HELP.md section 1 (ships with the installer).	전문: HELP.md 1장 (설치 프로그램 포함).
+	Full text: HELP.md section 3.	전문: HELP.md 3장.
+	Full text: HELP.md section 4.	전문: HELP.md 4장.
+	Full text: HELP.md section 5.	전문: HELP.md 5장.
+	Full text: HELP.md section 6. Not listed here = not planned.	전문: HELP.md 6장. 여기에 없으면 예정 외입니다.
+	Full text: HELP.md section 7, docs/SKILLS.md.	전문: HELP.md 7장, docs/SKILLS.md.
+	GUI: File (new/open/recent/save/export/close), View (zoom, lanes, theme), Insert (companions), Modify (reconcile/bump), Commands (handoffs, validate, list, refresh), Window (panels), Help (this suite).	GUI: 파일(새로 만들기/열기/최근/저장/내보내기/닫기), 보기(확대/축소, 레인, 테마), 삽입(컴패니언), 수정(조정/리비전 올리기), 명령(인수인계, 검증, 목록, 새로고침), 창(패널), 도움말(이 스위트).
+	Gate JSON	게이트 JSON
+	HELP.md (root, ships with the installer)	HELP.md(루트, 설치 프로그램 포함)
+	Handoff	인수인계
+	Id-stable objects live in vectors/.	ID가 안정적인 객체는 vectors/에 있습니다.
+	It does not paint, draw, or flatten a project into one file.	칠하지도, 그리지 않지도, 프로젝트를 하나의 파일로 평탄화하지도 않습니다.
+	Keys stay in memory/env, never in the manifest or ui.json. Anthropic has no list endpoint: type the model id.	키는 메모리/환경 변수에만 남아 매니페스트나 ui.json에는 들어가지 않습니다. Anthropic에는 목록 엔드포인트가 없으니 모델 ID를 입력하세요.
+	Kind	종류
+	Last handoff	마지막 인수인계
+	List projects	프로젝트 목록
+	Load models	모델 불러오기
+	Local-first. Keys stay in memory.	로컬 우선. 키는 메모리에만 남습니다.
+	MCP: studiocraft-cli mcp, then initialize -> tools/list (12 tools) -> tools/call (studio.handoff_check). stdout is pure JSON-RPC; stderr holds diagnostics.	MCP: studiocraft-cli mcp를 실행한 뒤 initialize -> tools/list(도구 12개) -> tools/call(studio.handoff_check) 순으로 호출합니다. stdout는 순수 JSON-RPC이고 stderr에 진단이 담깁니다.
+	Message	메시지
+	Missing engine stays down. Nothing is faked.	없는 엔진은 다운 상태로 남습니다. 아무것도 속이지 않습니다.
+	Model	모델
+	Native raster layers live in painting/.	네이티브 래스터 레이어는 painting/에 있습니다.
+	New project path	새 프로젝트 경로
+	One folder. PhotoCraft writes painting/. VectorCraft writes vectors/. This window checks the handoff and links companions. It does not paint or flatten.	폴더 하나. PhotoCraft는 painting/, VectorCraft는 vectors/에 씁니다. 이 창은 인수인계를 검사하고 컴패니언을 링크합니다. 칠하거나 평탄화하지 않습니다.
+	Open	열기
+	Open first every session. Keep outputs outside painting/ and vectors/.	매 세션마다 먼저 엽니다. 출력은 painting/와 vectors/ 밖에 두세요.
+	Open path	경로 열기
+	Painting	페인팅
+	PhotoCraft writes painting/. VectorCraft writes vectors/.	PhotoCraft는 painting/, VectorCraft는 vectors/에 씁니다.
+	Project name	프로젝트 이름
+	Project stage	프로젝트 스테이지
+	Provider	제공자
+	Read allowed:false as a fix list: unsaved, unsupported, companion-target.	allowed:false는 수정 목록으로 읽으세요: 저장되지 않음, 지원되지 않음, 컴패니언 대상.
+	Refresh engines	엔진 새로고침
+	Reload	다시 불러오기
+	Reply	응답
+	Rescue: open, clear flags, re-check both directions, then bump.	구조: 열고, 플래그를 지우고, 양방향을 다시 확인한 뒤 리비전을 올립니다.
+	Scan root	스캔 루트
+	Search	검색
+	Send	보내기
+	Shared project host for PhotoCraft and VectorCraft.	PhotoCraft와 VectorCraft의 공유 프로젝트 호스트.
+	Six recipes, identical over CLI, MCP, and this sidebar:	CLI, MCP, 이 사이드바에서 동일한 여섯 가지 레시피:
 	StudioCraft	StudioCraft
-	StudioCraft is MIT OR Apache-2.0.	StudioCraft is MIT OR Apache-2.0.
-	StudioCraft keeps one project folder and the handoff gate.	StudioCraft keeps one project folder and the handoff gate.
-	System	System
-	Test connection (Ping)	Test connection (Ping)
-	The host calls dispatch in-process and opens no port.	The host calls dispatch in-process and opens no port.
-	The window is eframe and egui. Manifests are serde_json.	The window is eframe and egui. Manifests are serde_json.
-	This window checks handoffs, links companions, and lists tasks.	This window checks handoffs, links companions, and lists tasks.
-	Those crate notices ship with their crates.io copies.	Those crate notices ship with their crates.io copies.
-	To	To
-	Unsaved / from==to / unsupported / companion-target all block by design.	Unsaved / from==to / unsupported / companion-target all block by design.
-	Vectors	Vectors
-	composite.png is a preview for companions, not the document.	composite.png is a preview for companions, not the document.
-	docs/CONTRACT.md  folder layout and block rules	docs/CONTRACT.md  folder layout and block rules
-	docs/PRD.md  what the host is for	docs/PRD.md  what the host is for
-	docs/SKILLS.md  the six tasks	docs/SKILLS.md  the six tasks
-	docs/TOOLS.md  CLI and MCP names	docs/TOOLS.md  CLI and MCP names
-	docs/UI_PARITY.md  menu, sidebar, and dispatch	docs/UI_PARITY.md  menu, sidebar, and dispatch
-	docs/WORKFLOWS.md  round-trip, blocked, companion, chat	docs/WORKFLOWS.md  round-trip, blocked, companion, chat
-	unsaved	unsaved
-	unsupported	unsupported
-	v1 has no global undo; Cut/Copy/Paste move the project path text only.	v1 has no global undo; Cut/Copy/Paste move the project path text only.
+	StudioCraft is MIT OR Apache-2.0.	StudioCraft는 MIT 또는 Apache-2.0입니다.
+	StudioCraft keeps one project folder and the handoff gate.	StudioCraft는 프로젝트 폴더 하나와 인수인계 게이트를 유지합니다.
+	System	시스템
+	Test connection (Ping)	연결 테스트(Ping)
+	The host calls dispatch in-process and opens no port.	호스트는 프로세스 내에서 dispatch를 호출하고 포트를 열지 않습니다.
+	The window is eframe and egui. Manifests are serde_json.	창은 eframe과 egui입니다. 매니페스트는 serde_json입니다.
+	This window checks handoffs, links companions, and lists tasks.	이 창은 인수인계를 검사하고, 컴패니언을 링크하고, 작업을 나열합니다.
+	Those crate notices ship with their crates.io copies.	각 크레이트의 고지는 crates.io 사본과 함께 배포됩니다.
+	To	받는 사람
+	Unsaved / from==to / unsupported / companion-target all block by design.	저장되지 않음 / 보낸 사람==받는 사람 / 지원되지 않음 / 컴패니언 대상은 설계상 모두 차단됩니다.
+	Vectors	벡터
+	composite.png is a preview for companions, not the document.	composite.png는 컴패니언용 미리보기이며 문서가 아닙니다.
+	docs/CONTRACT.md  folder layout and block rules	docs/CONTRACT.md 폴더 레이아웃과 차단 규칙
+	docs/PRD.md  what the host is for	docs/PRD.md 호스트의 목적
+	docs/SKILLS.md  the six tasks	docs/SKILLS.md 여섯 가지 작업
+	docs/TOOLS.md  CLI and MCP names	docs/TOOLS.md CLI 및 MCP 이름
+	docs/UI_PARITY.md  menu, sidebar, and dispatch	docs/UI_PARITY.md 메뉴, 사이드바, dispatch
+	docs/WORKFLOWS.md  round-trip, blocked, companion, chat	docs/WORKFLOWS.md 왕복, 차단, 컴패니언, 채팅
+	unsaved	저장되지 않음
+	unsupported	지원되지 않음
+	v1 has no global undo; Cut/Copy/Paste move the project path text only.	v1에는 전역 실행 취소가 없습니다. 잘라내기/복사/붙여넣기는 프로젝트 경로 텍스트만 이동합니다.
