@@ -694,6 +694,9 @@ impl StudioApp {
 
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         cc.egui_ctx.set_visuals(harsh_visuals());
+        // Fonts before the first frame: without them a CJK or Cyrillic name
+        // draws as boxes.
+        craft_fonts::install(&cc.egui_ctx);
         let status =
             dispatch("status", &json!({})).unwrap_or_else(|e| json!({"error": e.to_string()}));
         let caps = dispatch("adapter_caps", &json!({}))
@@ -2336,6 +2339,41 @@ pub fn run_smoke_checks() -> Result<Vec<String>, String> {
 mod tests {
     use super::*;
 
+    /// A locale is offered only when the fonts draw its script. This is the
+    /// standard's rule made executable.
+    #[test]
+    fn every_offered_locale_has_a_font() {
+        let ctx = egui::Context::default();
+        craft_fonts::install(&ctx);
+        let mut out = ctx.run_ui(Default::default(), |_ctx| {});
+        out.textures_delta.clear();
+        for lang in studiocraft_core::i18n::offered() {
+            let sample = match lang {
+                studiocraft_core::i18n::Lang::En
+                | studiocraft_core::i18n::Lang::De
+                | studiocraft_core::i18n::Lang::Fr
+                | studiocraft_core::i18n::Lang::Es => "Aaß€",
+                studiocraft_core::i18n::Lang::Ja => "漢字かな",
+                studiocraft_core::i18n::Lang::Ko => "한글",
+                studiocraft_core::i18n::Lang::Zh => "漢字中文",
+            };
+            let width = ctx.fonts_mut(|fonts| {
+                fonts
+                    .layout_no_wrap(
+                        sample.to_owned(),
+                        egui::FontId::proportional(16.0),
+                        egui::Color32::WHITE,
+                    )
+                    .size()
+                    .x
+            });
+            assert!(
+                width > 8.0,
+                "{lang:?} is offered but its script does not lay out ({width}px)"
+            );
+        }
+    }
+
     #[test]
     fn app_dispatch_matches_core_dispatch() {
         let args = json!({});
@@ -2370,20 +2408,40 @@ mod tests {
         assert!(!both_allowed(&block, &allow));
     }
 
+    /// Every non-ASCII character the source draws must exist in the installed
+    /// font set. This replaces the old allowlist, which existed because no
+    /// system font was installed and any glyph outside a short list was tofu.
+    /// Now the font decides: a character it cannot draw is still a defect.
     #[test]
-    fn glyph_allowlist_no_tofu() {
+    fn source_glyphs_are_drawable() {
+        let ctx = egui::Context::default();
+        craft_fonts::install(&ctx);
+        let mut out = ctx.run_ui(Default::default(), |_ctx| {});
+        out.textures_delta.clear();
         let src = include_str!("app.rs");
-        for ch in src.chars() {
-            if ch.is_ascii() {
-                continue;
+        let missing = ctx.fonts_mut(|fonts| {
+            let mut missing: Vec<char> = Vec::new();
+            for ch in src.chars() {
+                if ch.is_ascii() || ch.is_control() {
+                    continue;
+                }
+                let width = fonts
+                    .layout_no_wrap(
+                        ch.to_string(),
+                        egui::FontId::proportional(16.0),
+                        egui::Color32::WHITE,
+                    )
+                    .size()
+                    .x;
+                if width <= 0.0 && !missing.contains(&ch) {
+                    missing.push(ch);
+                }
             }
-            assert!(
-                matches!(
-                    ch,
-                    '\u{00B0}' | '\u{00D7}' | '\u{00B7}' | '\u{2026}' | '\u{2014}'
-                ),
-                "non-allowlisted char {ch:?} in app.rs (tofu risk)"
-            );
-        }
+            missing
+        });
+        assert!(
+            missing.is_empty(),
+            "characters the fonts cannot draw: {missing:?}"
+        );
     }
 }

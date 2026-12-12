@@ -13,6 +13,7 @@ path = "src/main.rs"
 studiocraft-core = { path = "../studiocraft-core" }
 serde_json = { workspace = true }
 eframe = { workspace = true }
+craft-fonts = { path = "../../../craft-biz/crates/craft-fonts" }
 
 [lints]
 workspace = true
