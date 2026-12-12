@@ -694,6 +694,9 @@ impl StudioApp {
 
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         cc.egui_ctx.set_visuals(harsh_visuals());
+        // Fonts before the first frame: without them a CJK or Cyrillic name
+        // draws as boxes.
+        craft_fonts::install(&cc.egui_ctx);
         let status =
             dispatch("status", &json!({})).unwrap_or_else(|e| json!({"error": e.to_string()}));
         let caps = dispatch("adapter_caps", &json!({}))
