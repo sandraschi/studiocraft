@@ -2349,27 +2349,16 @@ mod tests {
         out.textures_delta.clear();
         for lang in studiocraft_core::i18n::offered() {
             let sample = match lang {
-                studiocraft_core::i18n::Lang::En
-                | studiocraft_core::i18n::Lang::De
-                | studiocraft_core::i18n::Lang::Fr
-                | studiocraft_core::i18n::Lang::Es => "Aaß€",
-                studiocraft_core::i18n::Lang::Ja => "漢字かな",
-                studiocraft_core::i18n::Lang::Ko => "한글",
-                studiocraft_core::i18n::Lang::Zh => "漢字中文",
+                Lang::En | Lang::De | Lang::Fr | Lang::Es => "Aaß€",
+                Lang::Ja => "漢字かな",
+                Lang::Ko => "한글",
+                Lang::Zh => "漢字中文",
             };
-            let width = ctx.fonts_mut(|fonts| {
-                fonts
-                    .layout_no_wrap(
-                        sample.to_owned(),
-                        egui::FontId::proportional(16.0),
-                        egui::Color32::WHITE,
-                    )
-                    .size()
-                    .x
-            });
+            let font = egui::FontId::proportional(16.0);
+            let ok = ctx.fonts_mut(|fonts| fonts.has_glyphs(&font, sample));
             assert!(
-                width > 8.0,
-                "{lang:?} is offered but its script does not lay out ({width}px)"
+                ok,
+                "{lang:?} is offered but the fonts have no glyph for {sample:?}"
             );
         }
     }
@@ -2419,21 +2408,14 @@ mod tests {
         let mut out = ctx.run_ui(Default::default(), |_ctx| {});
         out.textures_delta.clear();
         let src = include_str!("app.rs");
+        let font = egui::FontId::proportional(16.0);
         let missing = ctx.fonts_mut(|fonts| {
             let mut missing: Vec<char> = Vec::new();
             for ch in src.chars() {
                 if ch.is_ascii() || ch.is_control() {
                     continue;
                 }
-                let width = fonts
-                    .layout_no_wrap(
-                        ch.to_string(),
-                        egui::FontId::proportional(16.0),
-                        egui::Color32::WHITE,
-                    )
-                    .size()
-                    .x;
-                if width <= 0.0 && !missing.contains(&ch) {
+                if !fonts.has_glyph(&font, ch) && !missing.contains(&ch) {
                     missing.push(ch);
                 }
             }
