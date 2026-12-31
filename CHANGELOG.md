@@ -1,6 +1,15 @@
 # CHANGELOG - StudioCraft
 
-## [Unreleased]
+## [0.3.0] - 2026-12-31
+
+- New: menus, a task side bar, a project stage and a Help section with eleven pages.
+- New: seven languages (English, German, French, Spanish, Japanese, Korean, Chinese). Most translations are machine-made and unreviewed.
+- New: light, dark and system theme, and a zoom button.
+- A revision counts up only when both hand-over checks allow it.
+- Fixed: The programs start on a Windows without the Visual C++ runtime. Before, they needed `VCRUNTIME140.dll` and did not start on a fresh Windows.
+- Fixed: No black console window beside the app.
+- MCP server: works with clients on an older protocol version.
+
 - Workstation shell: 8-menu bar, Tasks sidebar, project stage, and the 11-item Help suite (palette, shortcuts, getting, usage, tips, pitfalls, planned, skills, docs, licenses, about) + root HELP.md.
 - Theme polish: Dark / Light / System, vector Sun/Moon button, Zoom pill (click = 100%), per-provider LLM defaults + Ping test.
 - Revision bump runs only when both photo->vector and vector->photo handoff checks allow it.
