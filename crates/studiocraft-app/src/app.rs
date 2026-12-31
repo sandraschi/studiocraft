@@ -712,6 +712,7 @@ impl StudioApp {
     }
 
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        cc.egui_ctx.set_theme(egui::Theme::Dark);
         cc.egui_ctx.set_visuals(harsh_visuals());
         // Fonts before the first frame: without them a CJK or Cyrillic name
         // draws as boxes.
@@ -792,6 +793,11 @@ impl StudioApp {
     }
 
     fn apply_theme(&self, ctx: &egui::Context) {
+        // Fix the theme first: otherwise the system theme replaces these colours.
+        ctx.set_theme(match self.theme_mode {
+            ThemeMode::Light => egui::Theme::Light,
+            ThemeMode::Dark | ThemeMode::System => egui::Theme::Dark,
+        });
         match self.theme_mode {
             ThemeMode::Dark => ctx.set_visuals(harsh_visuals()),
             ThemeMode::Light => ctx.set_visuals(light_visuals()),
