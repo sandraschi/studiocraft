@@ -1,3 +1,4 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 //! studiocraft-app: L3 desktop host for StudioCraft (eframe/egui) plus `--smoke`.
 //!
 //! The GUI calls `studiocraft_core::dispatch` in-process. `--smoke` runs the
